@@ -17,7 +17,7 @@
     "format:write": "prettier . --write",
     "lint:check": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit --skipLibCheck",
+    "typecheck": "astro sync && tsc --noEmit --skipLibCheck",
     "secretlint": "secretlint \"**/*\"",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
@@ -28,7 +28,7 @@
     "lighthouse": "lhci autorun",
     "audit:check": "pnpm audit --audit-level=high",
     "precommit": "lint-staged",
-    "check": "pnpm run format:check && pnpm run lint:check && pnpm run typecheck && pnpm run test && pnpm run build",
+    "check": "pnpm run format:check && pnpm run typecheck && pnpm run lint:check && pnpm run test && pnpm run build",
     "og:images": "node scripts/og-images.ts"
   },
   "devDependencies": {
