@@ -29,7 +29,7 @@ Le ventre est la [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare
 | Écran           | IPS de 4,3 pouces, 480 × 800, tactile capacitif, sur une interface MIPI DSI à 2 voies                       |
 | Sans fil        | Un module ESP32-C6-MINI-1 intégré pour le Wi-Fi 6 et le Bluetooth 5 (LE), relié au P4 par SDIO              |
 | Audio           | Codec audio ES8311, ES7210 pour l’annulation d’écho, un réseau de deux microphones                          |
-| Haut-parleur    | Un connecteur GH1.25 à 2 broches ; Waveshare recommande un haut-parleur de 8 Ω 2 W                          |
+| Haut-parleur    | Un connecteur GH1.25 à 2 broches ; le haut-parleur de 8 Ω 2 W est fourni dans la boîte                      |
 | USB             | Un port Type-C « USB to UART » pour l’alimentation, le flashage et le débogage ; un port Type-C USB OTG 2.0 |
 | Extension       | Un connecteur de 40 broches au pas de 2,54 mm avec I2C, GPIO, 3V3, 5V et GND                                |
 
@@ -101,10 +101,9 @@ Le trajet de la voix est le seul qui a besoin de votre PC. Les alertes, les pull
 
 ### La liste des composants
 
-- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (le ventre).
+- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (le ventre). Sa boîte contient un haut-parleur de 8 Ω 2 W avec une fiche GH1.25 à 2 broches, et les microphones sont déjà sur la carte.
 - 1 × ESP32-S3-LCD-1.3-C, avec son boîtier et son cube prisme (la tête).
 - Des fils Dupont femelle-femelle (trois sont utilisés).
-- 1 × haut-parleur avec une fiche GH1.25 à 2 broches, 8 Ω 2 W comme le recommande Waveshare. Les microphones sont déjà sur le ventre.
 - 2 × câbles de données USB-C, un par carte.
 - Un PC sur le même réseau, avec Docker, pour le serveur vocal (guide 4).
 

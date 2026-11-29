@@ -29,7 +29,7 @@ A barriga é a [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare.c
 | Tela           | IPS de 4,3 polegadas, 480 × 800, toque capacitivo, numa interface MIPI DSI de 2 vias                |
 | Sem fio        | Um módulo ESP32-C6-MINI-1 na placa para Wi-Fi 6 e Bluetooth 5 (LE), ligado ao P4 por SDIO           |
 | Áudio          | Codec de áudio ES8311, ES7210 para cancelamento de eco, um conjunto de dois microfones              |
-| Alto-falante   | Um conector GH1.25 de 2 pinos; a Waveshare recomenda um alto-falante de 8 Ω 2 W                     |
+| Alto-falante   | Um conector GH1.25 de 2 pinos; o alto-falante de 8 Ω 2 W vem na caixa                               |
 | USB            | Uma porta Type-C "USB to UART" para alimentação, gravação e depuração; uma porta Type-C USB OTG 2.0 |
 | Expansão       | Um conector de 40 pinos de 2,54 mm com I2C, GPIOs, 3V3, 5V e GND                                    |
 
@@ -101,10 +101,9 @@ O caminho da voz é o único que precisa do seu PC. Os alertas, os pull requests
 
 ### A lista de materiais
 
-- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (a barriga).
+- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (a barriga). A caixa inclui um alto-falante de 8 Ω 2 W com plugue GH1.25 de 2 pinos, e os microfones já estão na placa.
 - 1 × ESP32-S3-LCD-1.3-C, com a sua caixa e o cubo prisma (a cabeça).
 - Fios Dupont fêmea-fêmea (são usados três).
-- 1 × alto-falante com plugue GH1.25 de 2 pinos, de 8 Ω 2 W como a Waveshare recomenda. Os microfones já estão na barriga.
 - 2 × cabos USB-C de dados, um por placa.
 - Um PC na mesma rede, com Docker, para o servidor de voz (guia 4).
 

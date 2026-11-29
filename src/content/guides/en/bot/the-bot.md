@@ -29,7 +29,7 @@ The belly is the [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare
 | Screen    | 4.3-inch IPS, 480 × 800, capacitive touch, on a 2-lane MIPI DSI interface                       |
 | Wireless  | An onboard ESP32-C6-MINI-1 module for Wi-Fi 6 and Bluetooth 5 (LE), connected to the P4 by SDIO |
 | Audio     | ES8311 audio codec, ES7210 for echo cancellation, a dual-microphone array                       |
-| Speaker   | A GH1.25 2-pin connector; Waveshare recommends an 8 Ω 2 W speaker                               |
+| Speaker   | A GH1.25 2-pin connector; the 8 Ω 2 W speaker for it comes in the box                           |
 | USB       | One Type-C "USB to UART" port for power, flashing and debugging; one Type-C USB OTG 2.0 port    |
 | Expansion | A 40-pin 2.54 mm header with I2C, GPIOs, 3V3, 5V and GND                                        |
 
@@ -101,10 +101,9 @@ The voice path is the only one that needs your PC. Alerts, pull requests and the
 
 ### The bill of materials
 
-- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (the belly).
+- 1 × Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (the belly). Its box includes an 8 Ω 2 W speaker with a GH1.25 2-pin plug, and the microphones are already on the board.
 - 1 × ESP32-S3-LCD-1.3-C, with its case and prism cube (the head).
 - Female-female Dupont wires (three are used).
-- 1 × speaker with a GH1.25 2-pin plug, 8 Ω 2 W as Waveshare recommends. The microphones are already on the belly.
 - 2 × USB-C data cables, one per board.
 - A PC on the same network, running Docker, for the voice server (guide 4).
 
