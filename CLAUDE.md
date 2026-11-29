@@ -28,7 +28,7 @@ Read these before working on the project:
 
 ```bash
 pnpm dev            # dev server at http://localhost:4321
-pnpm typecheck      # tsc --noEmit
+pnpm typecheck      # astro sync, then tsc --noEmit
 pnpm lint:check     # ESLint (strict, see below)
 pnpm lint:fix       # ESLint autofix
 pnpm format:check   # Prettier check
@@ -36,7 +36,7 @@ pnpm test           # Vitest, single pass
 pnpm test:cov       # Vitest with coverage, fails below 80%
 pnpm e2e            # Playwright (all browsers)
 pnpm build          # production build
-pnpm check          # format + lint + typecheck + test + build
+pnpm check          # format + typecheck + lint + test + build
 ```
 
 ## Architecture
