@@ -43,15 +43,15 @@
     "@typescript-eslint/parser": "^8.74.0",
     "@vitest/coverage-v8": "^5.1.2",
     "astro": "^7.4.13",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-config-love": "^158.0.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-typescript": "^4.4.5",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-import-x": "^4.18.1",
     "eslint-plugin-prettier": "^5.5.7",
     "happy-dom": "^21.0.4",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "secretlint": "^14.1.0",
@@ -64,7 +64,7 @@
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@iconify-json/lucide": "^1.2.160",
+    "@iconify-json/lucide": "^1.2.161",
     "astro-icon": "^1.2.0",
     "preact": "^11.2.0"
   }
