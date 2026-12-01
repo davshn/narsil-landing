@@ -33,6 +33,11 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
+          changed_files="$(gh api "repos/${GH_REPO}/pulls/${PR_NUMBER}" --jq '.changed_files')"
+          if [ "$changed_files" -ge 3000 ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           files="$(gh api --paginate "repos/${GH_REPO}/pulls/${PR_NUMBER}/files" --jq '.[] | .filename, (.previous_filename // empty)')"
           if grep -Eqv '(^[^/]+\.md$|^docs/)' <<< "$files"; then
             echo "code=true" >> "$GITHUB_OUTPUT"
