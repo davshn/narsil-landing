@@ -25,6 +25,13 @@ test.describe('Content Security Policy', () => {
     '/en/tools/context/',
     '/en/tools/cache/',
     '/en/tools/bot-config/',
+    '/en/mods/check/side-panel/',
+    '/en/bot/',
+    '/en/bot/claude-brain/',
+    '/en/android/',
+    '/en/android/webview-host/',
+    '/en/watch/',
+    '/en/watch/tile/',
   ]) {
     test(`${path} ships a hash-based script policy and runs without violations`, async ({
       page,
@@ -38,6 +45,8 @@ test.describe('Content Security Policy', () => {
         .getAttribute('content')
       expect(policy).toContain("script-src 'self' 'sha256-")
       expect(policy).toContain("object-src 'none'")
+      expect(policy).toContain("default-src 'self'")
+      expect(policy).toContain("frame-src 'none'")
       expect(violations).toEqual([])
     })
   }
@@ -76,5 +85,29 @@ test.describe('Content Security Policy', () => {
     })
 
     expect(ran).toBe(false)
+  })
+
+  test('blocks an image from another origin', async ({ page }) => {
+    await page.route('https://images.example/**', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'image/png', body: '' })
+    })
+    await page.goto('/en/')
+
+    const blocked = await page.evaluate(
+      async () =>
+        await new Promise<boolean>((resolve) => {
+          document.addEventListener('securitypolicyviolation', (event) => {
+            resolve(event.effectiveDirective === 'img-src')
+          })
+          const image = document.createElement('img')
+          image.src = 'https://images.example/probe.png'
+          document.body.append(image)
+          setTimeout(() => {
+            resolve(false)
+          }, 2000)
+        }),
+    )
+
+    expect(blocked).toBe(true)
   })
 })

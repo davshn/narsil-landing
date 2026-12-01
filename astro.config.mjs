@@ -23,6 +23,8 @@ export default defineConfig({
   security: {
     csp: {
       directives: [
+        "default-src 'self'",
+        "frame-src 'none'",
         "object-src 'none'",
         "base-uri 'self'",
         "connect-src 'self'",
