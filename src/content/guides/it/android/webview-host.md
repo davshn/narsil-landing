@@ -401,5 +401,5 @@ Per testare il costruttore dello script senza telefono, esegui `./gradlew testDe
 - La [guida 3](/it/android/conversation-band/) segue lo stato dal canale dell'app fino alla banda sopra la casella dei messaggi.
 - La [guida 5](/it/android/colors-and-mode/) spiega perché il primo gruppo di script gira subito e come i colori evitano un lampo.
 - La [guida 7](/it/android/encryption-and-settings/) parla delle impostazioni che apre il ponte, e del perché il topic e la chiave restano fuori dalla pagina.
-- Dal lato della mod, [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/) descrive lo stato `-estado` che porta il canale.
+- Dal lato della mod, [il README di narsil-pet](https://github.com/davshn/narsil-pet) descrive lo stato `-estado` che porta il canale.
 - Il codice sorgente è su [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

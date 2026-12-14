@@ -3,17 +3,17 @@ title: 'Superfici: terminale, desktop, VS Code e mobile'
 description: Dove disegna una mod, quali elementi ha ogni superficie e come scrivere un solo hook di render che funzioni nel terminale, nell'app desktop, in VS Code e nell'app mobile.
 route: mods
 order: 4
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: check
-    path: hooks/register.tsx
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: hooks/window.ts
+  - repo: mastermind
+    path: app/main.cjs
 ---
 
 ## Cosa fa
@@ -103,7 +103,7 @@ export const register: Register = (on) => {
 
 ### 2. Usa un elemento solo dove la superficie lo ha
 
-Quando un albero ha bisogno di un elemento che alcune superfici non hanno, controlla la tabella invece di darlo per scontato. Questo è adattato dall'hook `Pane` nel `hooks/register.tsx` di narsil-check, che mostra un SVG solo dove c'è `Svg` e un campo di testo ovunque tranne che su mobile:
+Quando un albero ha bisogno di un elemento che alcune superfici non hanno, controlla la tabella invece di darlo per scontato. Questo segue la regola del file di dichiarazioni: disegna un campo di testo solo dove la superficie ha `Input` e non è mobile, e ripiega sul testo ovunque altrove.
 
 ```tsx
 on('ui.render', { component: 'Pane', requestId: 'notes' }, async ($, e) => {
@@ -154,6 +154,8 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
 
 ## Per andare oltre
 
-Il README di narsil-pet dice che la sua banda, le animazioni, i consigli e le barre di consumo funzionano ovunque Claude Code li disegni, ed elenca il terminale, l'app desktop, VS Code e l'app mobile. La voce, le notifiche e la finestra flottante girano sul computer dove gira la sessione, quindi dipendono da quel sistema e non dalla superficie. Il suo hook `ui.render` su `AbovePrompt` in `hooks/register.tsx` registra quali superfici hanno chiesto la banda, e `surfaceReport` combina questa informazione con `$.session.surfaces()`.
+Narsil Mastermind è una mod che non disegna su nessuna di queste superfici. La sua cartella `hooks/` non chiama mai `$.ui` e non registra nessun hook `ui.render`; l'interfaccia è un'app Electron a sé, in `app/` (`app/main.cjs` crea la sua `BrowserWindow`). La tabella della struttura del README descrive la finestra come "the Electron app" (l'app Electron): la mappa mentale in diretta di una sessione, i pannelli intorno, la chat e una scheda per ogni permesso o domanda che ti aspetta.
 
-Il README di narsil-check ha una tabella per superficie: le sezioni di aggiornamenti, vulnerabilità e attività in sospeso funzionano su ogni superficie, l'app mobile non ha un campo per scrivere attività (si aggiungono chiedendolo a Claude), e le sezioni di ambiente, connettori e controllo remoto compaiono solo nell'app desktop, perché vengono lette dai server MCP propri dell'app desktop. In `hooks/register.tsx`, l'hook `Pane` ottiene `Svg` e `Input` dalla tabella come nel passo 2.
+La mod e la finestra parlano tramite un hub locale. La mod gli riferisce ogni sessione (`hooks/register.tsx`), e avvia la finestra da sé da `hooks/window.ts` quando lavori nell'app desktop di Claude: `openWindow` controlla che Electron sia installato accanto alla mod e lo avvia staccato tramite PowerShell. Funziona solo su Windows, e il README dice che la finestra si apre quando "Electron is installed beside the mod" (Electron è installato accanto alla mod), cosa che richiede un `npm install` una tantum in `app/`.
+
+I due modelli differiscono per dove vive l'interfaccia. Una mod che disegna con `ui.render` è limitata agli elementi di ogni superficie, e compare sulle superfici che la sessione ha. Una finestra propria non ne è limitata, ma è un programma a parte che installi e avvii accanto alla mod. Per ciò che Narsil Mastermind fa dentro Claude Code stesso (resoconti, permessi, domande, prompt), vedi "Di cosa è fatta una mod".

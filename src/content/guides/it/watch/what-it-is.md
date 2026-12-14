@@ -31,7 +31,7 @@ Narsil Watch è un'app per Wear OS. Ti porta al polso due cose: quanto hai consu
 
 L'app parla spagnolo, come Narsil. Gli stati che mostra sono i suoi: `TRABAJANDO` (al lavoro), `PARADA` (ferma), `TE NECESITA` (ha bisogno di te), `TERMINADA` (finita) ed `ERROR`.
 
-Non ha bisogno di **nessun server** né di **nessun token di Claude**. Non parla mai con Claude. Legge un piccolo stato che la mod di Narsil sul tuo computer pubblica già per il telefono, su un topic privato di [ntfy.sh](https://ntfy.sh). [Leggere lo stato di Narsil](/it/watch/reading-the-state/) spiega quello stato, e [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/) spiega come lo invia la mod.
+Non ha bisogno di **nessun server** né di **nessun token di Claude**. Non parla mai con Claude. Legge un piccolo stato che la mod di Narsil sul tuo computer pubblica già per il telefono, su un topic privato di [ntfy.sh](https://ntfy.sh). [Leggere lo stato di Narsil](/it/watch/reading-the-state/) spiega quello stato, e [il README di narsil-pet](https://github.com/davshn/narsil-pet) spiega come lo invia la mod.
 
 > **Sperimentale.** L'orologio sa solo ciò che la mod ha pubblicato per ultimo, e la mod pubblica solo quando un turno finisce (o arriva una domanda) mentre sei lontano dal computer, entro la quota giornaliera gratuita di ntfy.sh. Alla scrivania l'orologio continua a mostrare una lettura vecchia. Ne chiede una nuova al massimo ogni 15 minuti, ntfy.sh conserva un messaggio solo per un certo tempo, e l'app è una build di debug che installi tu stesso via `adb`, versione `0.1.0`. Qualsiasi cambiamento nella forma dello stato della mod può romperla.
 
@@ -317,7 +317,7 @@ Per testare l'intero percorso da un capo all'altro:
 ## Per andare oltre
 
 - Leggi il codice sorgente su [github.com/davshn/narsil-watch](https://github.com/davshn/narsil-watch).
-- [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/) copre il lato della mod: il topic, il conteggio giornaliero e la chiave.
+- [il README di narsil-pet](https://github.com/davshn/narsil-pet) copre il lato della mod: il topic, il conteggio giornaliero e la chiave.
 - [Narsil per Android](/it/android/what-it-is/) è l'app per il telefono che rispecchia gli avvisi sull'orologio.
 - La prossima guida di questo percorso: [Leggere lo stato di Narsil](/it/watch/reading-the-state/), come l'orologio recupera, apre e conserva lo stato.
 - Poi [il tile](/it/watch/tile/), [la complicazione](/it/watch/complication/) e [l'app e il suo aggiornamento](/it/watch/app-and-refresh/).

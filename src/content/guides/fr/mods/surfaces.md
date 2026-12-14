@@ -3,17 +3,17 @@ title: 'Surfaces : terminal, bureau, VS Code et mobile'
 description: 'Où dessine un mod, quels éléments offre chaque surface, et comment écrire un hook de rendu qui fonctionne dans le terminal, l’application de bureau, VS Code et l’application mobile.'
 route: mods
 order: 4
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: check
-    path: hooks/register.tsx
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: hooks/window.ts
+  - repo: mastermind
+    path: app/main.cjs
 ---
 
 ## Ce que ça fait
@@ -103,7 +103,7 @@ export const register: Register = (on) => {
 
 ### 2. N’utiliser un élément que là où la surface le possède
 
-Quand un arbre a besoin d’un élément qui manque sur certaines surfaces, vérifiez la table au lieu de le supposer présent. Cet exemple est adapté du hook `Pane` du `hooks/register.tsx` de narsil-check, qui n’affiche un SVG que là où `Svg` existe et un champ de texte partout sauf sur mobile :
+Quand un arbre a besoin d’un élément qui manque sur certaines surfaces, vérifiez la table au lieu de le supposer présent. Cela suit la règle du fichier de déclarations : dessinez un champ de texte seulement là où la surface a `Input` et n’est pas mobile, et rabattez-vous sur du texte partout ailleurs.
 
 ```tsx
 on('ui.render', { component: 'Pane', requestId: 'notes' }, async ($, e) => {
@@ -154,6 +154,8 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
 
 ## Pour aller plus loin
 
-Le README de narsil-pet indique que sa bande, ses animations, ses conseils et ses barres de consommation fonctionnent partout où Claude Code les dessine, et liste le terminal, l’application de bureau, VS Code et l’application mobile. Sa voix, ses notifications et sa fenêtre flottante s’exécutent sur l’ordinateur où tourne la session : elles dépendent donc de ce système plutôt que de la surface. Son hook `ui.render` sur `AbovePrompt` dans `hooks/register.tsx` enregistre quelles surfaces ont demandé la bande, et `surfaceReport` combine cette information avec `$.session.surfaces()`.
+Narsil Mastermind est un mod qui ne dessine sur aucune de ces surfaces. Son dossier `hooks/` n’appelle jamais `$.ui` et n’enregistre aucun hook `ui.render` ; l’interface est une application Electron à part, dans `app/` (`app/main.cjs` crée sa `BrowserWindow`). Le tableau de la structure dans le README décrit la fenêtre comme « the Electron app » : la carte mentale en direct d’une session, les panneaux autour d’elle, le chat, et une fiche pour chaque autorisation ou question qui vous attend.
 
-Le README de narsil-check comporte un tableau par surface : les sections des mises à niveau, des vulnérabilités et des tâches en attente fonctionnent sur toutes les surfaces, l’application mobile n’a pas de champ pour saisir des tâches (on les ajoute en le demandant à Claude), et les sections de l’environnement, des connecteurs et du contrôle à distance n’apparaissent que dans l’application de bureau, car elles sont lues depuis les propres serveurs MCP de l’application de bureau. Dans `hooks/register.tsx`, le hook `Pane` résout `Svg` et `Input` à partir de la table, comme à l’étape 2.
+Le mod et la fenêtre se parlent par un hub local. Le mod lui rapporte chaque session (`hooks/register.tsx`), et il démarre lui-même la fenêtre depuis `hooks/window.ts` quand vous travaillez dans l’application de bureau Claude : `openWindow` vérifie qu’Electron est installé à côté du mod et le démarre détaché par PowerShell. Cela ne fonctionne que sous Windows, et le README dit que la fenêtre s’ouvre quand « Electron is installed beside the mod », ce qui demande un `npm install` unique dans `app/`.
+
+Les deux conceptions diffèrent par l’endroit où vit l’interface. Un mod qui dessine par `ui.render` est limité aux éléments de chaque surface, et apparaît sur les surfaces que la session possède. Une fenêtre à lui n’est pas limitée par elles, mais c’est un programme séparé que vous installez et démarrez à côté du mod. Pour ce que Narsil Mastermind fait dans Claude Code lui-même (rapports, autorisations, questions, prompts), voir « De quoi se compose un mod ».

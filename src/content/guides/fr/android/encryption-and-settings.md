@@ -66,7 +66,7 @@ Un message scellé est le préfixe `narsil1:` suivi d’une seule chaîne base64
 | Texte chiffré | La même que le texte | Le texte UTF-8, combiné par XOR avec un flux de clé.                                 |
 | Tag           | 32 octets            | La preuve que le nonce et le texte chiffré ont été faits avec cette clé.             |
 
-La clé elle-même fait 32 octets aléatoires, affichés par le mod en base64url (43 caractères). Le schéma utilise une seule primitive, HMAC-SHA256, pour tout. Le commentaire du mod explique pourquoi : « The hooks module's crypto has SHA-256 alone » (le crypto du module de hooks n’a que SHA-256), donc HMAC est construit dessus à la main. [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) parcourt le côté scellement pas à pas.
+La clé elle-même fait 32 octets aléatoires, affichés par le mod en base64url (43 caractères). Le schéma utilise une seule primitive, HMAC-SHA256, pour tout. Le commentaire du mod explique pourquoi : « The hooks module's crypto has SHA-256 alone » (le crypto du module de hooks n’a que SHA-256), donc HMAC est construit dessus à la main. [Le README de narsil-pet](https://github.com/davshn/narsil-pet) parcourt le côté scellement pas à pas.
 
 ### `Seal.kt` : l’ouvrir
 
@@ -227,7 +227,7 @@ Chaque commande s’exécute dans Claude Code sur votre ordinateur ; chaque chan
 
 Les réponses du mod confirment chaque étape. Pour un nouveau sujet : « Narsil: tema nuevo, el anterior ya no recibe nada. » (nouveau sujet ; l’ancien ne reçoit plus rien). Pour une nouvelle clé, il affiche la clé et ajoute « /narsil movil clave crea otra clave » (crée une autre clé). Cette réponse dit encore de mettre la clé dans les options de l’extension Firefox ; sur Android, elle va dans les réglages de cette application.
 
-Chaque `/narsil movil clave` crée une **nouvelle** clé, et aucune commande n’affiche de nouveau la clé actuelle. Sur l’ordinateur, la clé vit aussi dans les préférences du mod et dans la réponse de la commande, qui fait partie de votre conversation avec Claude. [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) couvre ce côté-là.
+Chaque `/narsil movil clave` crée une **nouvelle** clé, et aucune commande n’affiche de nouveau la clé actuelle. Sur l’ordinateur, la clé vit aussi dans les préférences du mod et dans la réponse de la commande, qui fait partie de votre conversation avec Claude. [Le README de narsil-pet](https://github.com/davshn/narsil-pet) couvre ce côté-là.
 
 ### Le modèle de menaces en termes simples
 
@@ -371,6 +371,6 @@ La notification devrait dire « 🔒 Aviso cifrado: pon la clave en los ajustes 
 
 - Le [guide 6](/fr/android/alerts-service/) montre où `unseal` se place dans le chemin d’une alerte, et le bouton d’arrière-plan des réglages.
 - Le [guide 4](/fr/android/sidebar/) montre l’avis du cadenas dans le bloc du menu latéral, et pourquoi il peut rester caché.
-- Côté mod, [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) explique le scellement pas à pas et où vit la clé sur votre ordinateur.
+- Côté mod, [le README de narsil-pet](https://github.com/davshn/narsil-pet) explique le scellement pas à pas et où vit la clé sur votre ordinateur.
 - [Narsil Watch](/fr/watch/what-it-is/) lit le même sujet `-estado`.
 - Le code source est sur [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

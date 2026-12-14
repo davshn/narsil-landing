@@ -318,6 +318,6 @@ Open the side menu: within a second it should show `Narsil ⭐ Nivel 2` with `40
 
 - [Guide 5](/en/android/colors-and-mode/) dresses the whole page in Narsil's colors, and the block with it.
 - [Guide 7](/en/android/encryption-and-settings/) explains the lock, the key, and the settings the block opens.
-- On the mod's side, [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) describes the `-estado` fields, the daily limit of 200 and `ntfyRow`.
+- On the mod's side, [narsil-pet's README](https://github.com/davshn/narsil-pet) describes the `-estado` fields, the daily limit of 200 and `ntfyRow`.
 - [Narsil Watch](/en/watch/what-it-is/) reads the same state, including the `limits` and `sessions` fields the block leaves alone.
 - The source is at [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

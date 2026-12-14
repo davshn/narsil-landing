@@ -347,5 +347,5 @@ Sur la montre : installez l’application, ajoutez la tuile, et lancez `/narsil 
 - Lisez `tile/NarsilTileService.kt` dans [narsil-watch](https://github.com/davshn/narsil-watch).
 - L’anneau pourrait marquer l’endroit où la limite se réinitialise : l’état transporte `resetsAt` pour chaque limite, et la tuile ne l’utilise pas encore.
 - Comme le nombre de conversations qui ont besoin de vous vient d’au plus 8 sessions, un ordinateur avec beaucoup de conversations en échec pourrait faire sortir de la liste une conversation en attente. Le classement met les erreurs en premier, si bien qu’il faudrait neuf conversations ou plus.
-- Comment l’état atteint la montre : [Lire l’état de Narsil](/fr/watch/reading-the-state/). Le côté du mod : [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/).
+- Comment l’état atteint la montre : [Lire l’état de Narsil](/fr/watch/reading-the-state/). Le côté du mod : [le README de narsil-pet](https://github.com/davshn/narsil-pet).
 - Ensuite : [La complication](/fr/watch/complication/), la limite de 5 heures sur n’importe quel cadran.

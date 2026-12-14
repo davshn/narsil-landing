@@ -31,7 +31,7 @@ O Narsil Watch é um app para Wear OS. Ele coloca duas coisas no seu pulso: quan
 
 O app fala espanhol, como a própria Narsil. Os estados que ele mostra são os dela: `TRABAJANDO` (trabalhando), `PARADA` (parada), `TE NECESITA` (precisa de você), `TERMINADA` (terminada) e `ERROR`.
 
-Ele **não precisa de servidor** nem de **token do Claude**. Ele nunca fala com o Claude. Ele lê um pequeno estado que o mod Narsil no seu computador já publica para o seu celular, num tópico privado do [ntfy.sh](https://ntfy.sh). [Ler o estado da Narsil](/pt/watch/reading-the-state/) explica esse estado, e [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/) explica como o mod o envia.
+Ele **não precisa de servidor** nem de **token do Claude**. Ele nunca fala com o Claude. Ele lê um pequeno estado que o mod Narsil no seu computador já publica para o seu celular, num tópico privado do [ntfy.sh](https://ntfy.sh). [Ler o estado da Narsil](/pt/watch/reading-the-state/) explica esse estado, e [o README do narsil-pet](https://github.com/davshn/narsil-pet) explica como o mod o envia.
 
 > **Experimental.** O relógio só sabe o que o mod publicou por último, e o mod só publica quando um turno termina (ou chega uma pergunta) enquanto você está longe do computador, dentro da margem diária gratuita do ntfy.sh. Na mesa, o relógio continua mostrando uma leitura antiga. Ele pede uma nova no máximo a cada 15 minutos, o ntfy.sh guarda uma mensagem só por um tempo, e o app é uma build de depuração que você mesmo instala por `adb`, versão `0.1.0`. Qualquer mudança no formato do estado do mod pode quebrá-lo.
 
@@ -315,7 +315,7 @@ Para testar o caminho inteiro de ponta a ponta:
 ## Para ir além
 
 - Leia o código-fonte em [github.com/davshn/narsil-watch](https://github.com/davshn/narsil-watch).
-- [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/) cobre o lado do mod: o tópico, a contagem diária e a chave.
+- [O README do narsil-pet](https://github.com/davshn/narsil-pet) cobre o lado do mod: o tópico, a contagem diária e a chave.
 - O [Narsil para Android](/pt/android/what-it-is/) é o app de celular que espelha os alertas no relógio.
 - O próximo deste caminho: [Ler o estado da Narsil](/pt/watch/reading-the-state/), como o relógio busca, abre e guarda o estado.
 - Depois, [o tile](/pt/watch/tile/), [a complicação](/pt/watch/complication/) e [o app e a sua atualização](/pt/watch/app-and-refresh/).

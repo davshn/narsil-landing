@@ -231,7 +231,7 @@ export function phoneMessage(topic: string, kind: PhoneKind, title: string, text
 }
 ```
 
-`PRIORITY` vaut 3 pour `done` et 4 pour `question` et `error`. `TAGS` contient une étiquette emoji par type (`white_check_mark`, `raising_hand`, `warning`). `phoneIcon` construit l’adresse de l’image à partir de l’étape de Narsil et de la pose de l’alerte : les images du bébé sont à la racine de `assets/`, chaque étape suivante dans un dossier `etapaN/`, et la pose est `terminado`, `necesita` ou `error`, toujours dans la variante sombre (`-oscuro.png`). `OPEN_CLAUDE` est l’unique bouton, `Abrir Claude`, vers `https://claude.ai/code`. Le corps peut se terminer par la liste des conversations ouvertes et, au 200e message de la journée, par `(último aviso de hoy: mañana sigo)` (dernière alerte d’aujourd’hui : je continue demain). [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) explique quand le mod envoie.
+`PRIORITY` vaut 3 pour `done` et 4 pour `question` et `error`. `TAGS` contient une étiquette emoji par type (`white_check_mark`, `raising_hand`, `warning`). `phoneIcon` construit l’adresse de l’image à partir de l’étape de Narsil et de la pose de l’alerte : les images du bébé sont à la racine de `assets/`, chaque étape suivante dans un dossier `etapaN/`, et la pose est `terminado`, `necesita` ou `error`, toujours dans la variante sombre (`-oscuro.png`). `OPEN_CLAUDE` est l’unique bouton, `Abrir Claude`, vers `https://claude.ai/code`. Le corps peut se terminer par la liste des conversations ouvertes et, au 200e message de la journée, par `(último aviso de hoy: mañana sigo)` (dernière alerte d’aujourd’hui : je continue demain). [Le README de narsil-pet](https://github.com/davshn/narsil-pet) explique quand le mod envoie.
 
 Remarquez ce que le mod n’envoie pas : une étiquette `conv-` ou une adresse `click`. Donc, avec le mod d’aujourd’hui, chaque tour terminé est sa propre notification, et chaque toucher ouvre `claude.ai/code`, où Remote Control liste vos conversations.
 
@@ -414,6 +414,6 @@ Pour tester les règles, lancez `./gradlew testDebugUnitTest` : `AlertTest.kt` v
 
 - Le [guide 7](/fr/android/encryption-and-settings/) ouvre `Seal.unseal`, la première étape de `take`, et explique l’écran des réglages et ses boutons.
 - Le [guide 3](/fr/android/conversation-band/) réutilise `NtfyStream` pour `<topic>-estado`, à partir de `since=12h`.
-- Côté mod, [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) explique quand le mod envoie, la limite quotidienne de 200 et le sujet.
+- Côté mod, [le README de narsil-pet](https://github.com/davshn/narsil-pet) explique quand le mod envoie, la limite quotidienne de 200 et le sujet.
 - [Narsil Watch](/fr/watch/what-it-is/) affiche l’état de Narsil sur une montre Wear OS, à partir du même sujet `-estado`.
 - Le code source est sur [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

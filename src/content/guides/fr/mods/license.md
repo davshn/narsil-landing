@@ -1,65 +1,62 @@
 ---
-title: 'Réutiliser le code de Narsil : la GPL v3'
-description: Les deux mods Narsil sont sous licence GPL-3.0-or-later. Ce que cela implique quand vous étudiez, modifiez ou partagez du code qui en est tiré.
+title: 'Réutiliser le code de Narsil : la licence MIT'
+description: Narsil Mastermind est sous licence MIT. Ce que cela implique quand vous étudiez, modifiez ou partagez du code qui en est tiré, et les mentions à conserver.
 route: mods
 order: 5
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: LICENSE
-  - repo: pet
+  - repo: mastermind
     path: .claude-plugin/plugin.json
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: check
-    path: LICENSE
-  - repo: check
-    path: .claude-plugin/plugin.json
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: hooks/map/LICENSE-lot-map.txt
+  - repo: mastermind
+    path: hooks/map/classify.ts
 ---
 
 ## Ce que ça fait
 
-narsil-pet et narsil-check sont open source, et les guides de ce site citent et adaptent leur code. Quand vous demandez à Claude de construire un mod à partir de ces guides, le résultat peut contenir du code qui en est tiré. Ce guide explique, en termes simples, ce que leur licence vous permet de faire de ce code et ce qu’elle exige de vous quand vous le transmettez.
+Narsil Mastermind est open source, et les guides de ce site citent et adaptent son code. Quand vous demandez à Claude de construire un mod à partir de ces guides, le résultat peut contenir du code qui en est tiré. Ce guide explique, en termes simples, ce que sa licence vous permet de faire de ce code et ce qu’elle exige de vous quand vous le transmettez.
 
-Ceci n’est pas un conseil juridique. Ce guide résume le texte de licence fourni avec les deux mods. Pour une décision importante, lisez la licence complète et consultez un ou une juriste.
+Ceci n’est pas un conseil juridique. Ce guide résume le texte de licence fourni avec le mod. Pour une décision importante, lisez la licence complète et consultez un ou une juriste.
 
 ## Comment ça marche à l’intérieur
 
-Les deux mods portent la même licence :
+Narsil Mastermind est sous licence MIT :
 
-- `plugin.json` définit `"license": "GPL-3.0-or-later"`.
-- Le fichier `LICENSE` du dépôt contient le texte intégral de la GNU General Public License, version 3.
-- Le README indique que le mod peut être redistribué et modifié selon les termes de la GPL v3 ou, à votre choix, de toute version ultérieure publiée par la Free Software Foundation.
+- `plugin.json` définit `"license": "MIT"`.
+- Le fichier `LICENSE` du dépôt est la licence MIT, « Copyright (c) 2026 Davshn ».
+- Le README se termine par une section License qui renvoie à ce fichier.
 
-La licence distingue deux situations :
+La licence accorde, sans frais, la permission d’utiliser, copier, modifier, fusionner, publier, distribuer, sous-licencier et vendre des copies du logiciel. Elle y attache une condition et une exclusion de garantie :
 
-| Situation                                                                                              | Ce que dit la GPL v3                                                                                                                                |
-| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vous utilisez ou modifiez le code sans en donner de copie à qui que ce soit                            | Vous pouvez le créer, l’exécuter et le modifier sans conditions, tant que votre licence reste en vigueur (section 2).                               |
-| Vous le transmettez (« convey ») : vous en donnez ou mettez à disposition des copies, modifiées ou non | Des conditions s’appliquent (sections 4 à 6). Interagir avec un programme via un réseau sans transférer de copie ne constitue pas une transmission. |
+| Partie                    | Ce que dit la licence MIT                                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La condition              | « The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. »                                                |
+| L’exclusion de garantie   | Le logiciel est fourni « as is », sans garantie d’aucune sorte, et les auteurs ne sont pas responsables des réclamations ou dommages découlant de son utilisation.                |
+| Ce qu’elle laisse de côté | Aucune obligation de publier votre propre code source, aucune obligation de garder la même licence pour vos modifications, et aucune obligation de dire ce que vous avez modifié. |
 
-Quand vous transmettez le code, les principales conditions sont les suivantes :
+Donc, contrairement à une licence copyleft, la licence MIT vous laisse reprendre du code dans un mod à vous, le garder privé ou le publier sous une autre licence, tant que la mention de droit d’auteur et la mention de permission accompagnent le code repris.
 
-- **Code source non modifié (section 4) :** conservez intactes les mentions de droit d’auteur et de licence, conservez les mentions indiquant l’absence de garantie, et remettez aux destinataires une copie de la licence.
-- **Code source modifié (section 5) :** l’œuvre doit porter « prominent notices stating that you modified it », c’est-à-dire des mentions bien visibles indiquant que vous l’avez modifiée, accompagnées d’une date pertinente ; elle doit indiquer qu’elle est publiée sous cette licence ; et vous devez placer l’œuvre entière, dans son ensemble, sous la GPL v3 pour toute personne qui en reçoit une copie.
-- **Autres formes (section 6) :** transmettre l’œuvre sous une forme autre que le code source oblige à transmettre aussi le code source correspondant.
+Narsil Mastermind contient lui-même du code d’un autre projet MIT. Les règles de classification de sa carte mentale sont portées depuis [lot-map](https://github.com/alexeyw/lot-map), « Copyright (c) 2026 Aleksei Volodin ». La mention est conservée dans `hooks/map/LICENSE-lot-map.txt` (avec une copie dans `app/renderer/map/`), et les fichiers qui portent ce code le disent dans leur en-tête ; `hooks/map/classify.ts` commence par « Ported from lot-map's hooks/classify.ts » et l’adresse du projet. C’est la pratique que ce guide enseigne : la mention de l’auteur d’origine reste avec le code.
 
-Un mod est distribué sous forme de fichiers source : en pratique, partager un mod construit à partir du code de Narsil revient donc à partager ce code source sous la GPL v3.
+Les autres projets Narsil utilisent d’autres licences. Narsil for Android est aussi sous MIT. Narsil Watch est sous GPL v3 (son `LICENSE` est la GNU General Public License, version 3) : le code qui en est tiré doit être partagé sous la GPL v3 si vous le transmettez, ce qui est une condition plus stricte que celle de ce guide. Vérifiez le fichier `LICENSE` de tout projet avant d’en reprendre du code.
 
 ## Le construire avec Claude
 
-Préparer un mod pour le partager est une bonne tâche pour Claude : c’est un travail minutieux et répétitif. Demandez :
+Préparer un mod pour le partage est une bonne tâche pour Claude : c’est un travail minutieux et répétitif. Demandez :
 
-> Mon mod Claude Code `my-band` contient du code adapté de narsil-pet (https://github.com/davshn/narsil-pet), qui est sous licence GPL-3.0-or-later. Prépare-le pour le partage : ajoute le texte de la GPL v3 dans `LICENSE`, copié depuis le fichier `LICENSE` de narsil-pet, et non écrit de mémoire ; mets `"license": "GPL-3.0-or-later"` dans `.claude-plugin/plugin.json` ; et en haut de chaque fichier contenant du code de narsil-pet, ajoute un commentaire qui nomme le dépôt et le fichier d’origine, ce que j’ai modifié avec la date du jour, et la licence. Garde les mentions qui étaient déjà là. Lance ensuite `claude plugin validate` et dis-moi s’il signale toujours `LICENSE_MISSING`.
+> Mon mod Claude Code `my-band` contient du code adapté de Narsil Mastermind (https://github.com/davshn/narsil-mastermind), qui est sous licence MIT. Prépare-le pour le partage : ajoute un fichier `LICENSE` avec le texte MIT et ma propre ligne de droit d’auteur, plus la ligne de droit d’auteur et la mention de permission de l’original ; mets `"license"` dans `.claude-plugin/plugin.json` ; et en haut de chaque fichier contenant du code de Narsil Mastermind, ajoute un commentaire qui nomme le dépôt et le fichier d’origine et la licence. Garde les mentions qui étaient déjà là. Lance ensuite `claude plugin validate` et dis-moi s’il signale toujours `LICENSE_MISSING`.
 
 Quand Claude répond, vérifiez :
 
-1. `LICENSE` contient le texte complet de la GPL v3, et non un résumé. Comparez ses premières lignes avec le `LICENSE` de narsil-pet.
-2. `plugin.json` indique `GPL-3.0-or-later`.
-3. Chaque fichier adapté nomme sa source et ce qui a changé.
+1. La mention d’origine est présente : « Copyright (c) 2026 Davshn » et la mention de permission, copiées depuis le `LICENSE` de Narsil Mastermind, et non écrites de mémoire.
+2. `plugin.json` nomme la licence de votre mod.
+3. Chaque fichier adapté nomme sa source.
 4. `claude plugin validate` ne signale plus `LICENSE_MISSING`.
 
 Claude peut rédiger les mentions, mais la décision de partager, et la manière de le faire, vous appartient. Ni Claude ni ce guide ne donnent de conseil juridique.
@@ -68,52 +65,62 @@ Claude peut rédiger les mentions, mais la décision de partager, et la manière
 
 Les étapes ci-dessous expliquent pourquoi chaque modification est nécessaire, pour que vous puissiez vérifier le travail de Claude et l’expliquer à d’autres.
 
-### 1. Décider si vous allez le partager
+### 1. Conserver la mention
 
-Si le mod reste sur votre machine, les conditions liées à la transmission ne s’appliquent pas. Dès que vous publiez un dépôt, envoyez un fichier `.plugin` ou remettez le dossier à quelqu’un, elles s’appliquent.
+L’unique condition de la licence MIT est que la mention de droit d’auteur et la mention de permission restent avec les copies et avec les parties substantielles du code. Mettez les deux dans votre fichier `LICENSE`, sous votre propre ligne si vous détenez aussi un droit d’auteur :
 
-### 2. Conserver la licence
+```text
+MIT License
 
-Fournissez le texte de la GPL v3 dans un fichier `LICENSE` et indiquez la licence dans votre manifeste :
+Copyright (c) 2026 Davshn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, ...
+```
+
+Copiez le texte entier depuis le `LICENSE` du dépôt, de la première à la dernière ligne. L’extrait ci-dessus n’est raccourci ici que pour gagner de la place.
+
+### 2. Indiquer la licence dans votre manifeste
 
 ```json
 {
   "name": "my-band",
   "version": "0.1.0",
-  "description": "A status band adapted from narsil-pet",
-  "license": "GPL-3.0-or-later"
+  "description": "A status band adapted from Narsil Mastermind",
+  "license": "MIT"
 }
 ```
 
-Ne conservez « or later » (ou toute version ultérieure) que si vous conservez l’option que donne l’original. Ne remplacez pas la licence par une licence plus permissive pour les parties qui proviennent de Narsil.
+La licence de votre mod peut différer de la MIT. Quel que soit votre choix, la mention de l’original reste avec le code que vous avez repris.
 
-### 3. Indiquer ce que vous avez repris et ce que vous avez modifié
+### 3. Indiquer ce que vous avez repris
 
-Nommez la source et la modification à proximité du code. Un en-tête comme celui-ci couvre l’attribution, le lien vers le dépôt et la mention de modification :
+Nommez la source à proximité du code. Un en-tête comme celui-ci couvre l’attribution et le lien vers le dépôt ; c’est la même forme que celle qu’utilise `hooks/map/classify.ts` pour sa propre source :
 
 ```ts
-// Adapted from narsil-pet (https://github.com/davshn/narsil-pet), hooks/register.tsx.
-// Changed 2026-11-17: renamed the band and removed the floating window.
-// Licensed under the GNU General Public License, version 3 or later.
+// Adapted from Narsil Mastermind (https://github.com/davshn/narsil-mastermind, MIT,
+// Copyright (c) 2026 Davshn), hooks/register.tsx. Renamed the band and removed the hub.
 ```
 
-Conservez toutes les mentions qui figuraient déjà dans les fichiers que vous avez copiés.
+La licence MIT n’exige pas que vous décriviez vos modifications, mais dire ce que vous avez changé aide la personne qui lira le fichier après vous. Conservez toutes les mentions qui figuraient déjà dans les fichiers que vous avez copiés. Si un fichier que vous copiez porte déjà une mention d’un autre auteur, comme les fichiers de la carte mentale, cette mention reste aussi.
 
-### 4. Rendre le code source disponible
+### 4. Vérifier ce que vous n’avez pas écrit
 
-Publiez le code source complet du mod que vous partagez, et pas seulement les fichiers repris de Narsil. La licence s’applique à l’œuvre entière.
+Narsil Mastermind contient du code d’autres auteurs, et leurs mentions voyagent avec lui. Avant de copier un fichier, lisez son en-tête et cherchez un `LICENSE-*.txt` à côté. Copiez cette mention avec le code.
 
 ## Erreurs fréquentes et comment tester
 
 - **Partager sans fichier de licence.** `claude plugin validate` signale `LICENSE_MISSING` parmi les vérifications de l’annuaire de plugins quand il n’y a ni fichier `LICENSE` ni `license` dans `plugin.json`. Lancez-la avant de partager.
-- **Changer la licence d’un code copié.** Le code repris de Narsil ne peut pas être partagé sous licence MIT, Apache ou propriétaire.
-- **Supprimer l’attribution.** Retirer le lien vers le dépôt d’origine ou la mention indiquant que vous avez modifié le code va à l’encontre des conditions relatives aux mentions.
-- **Ne partager qu’une partie du code source.** Les destinataires doivent pouvoir obtenir le code source du mod entier.
+- **Supprimer la mention.** Retirer la ligne de droit d’auteur ou le texte de permission de l’original est la seule chose que la licence MIT n’autorise pas.
+- **Oublier une mention tierce.** Un fichier tiré de Narsil Mastermind peut lui-même contenir du code de quelqu’un d’autre. Lisez son en-tête.
+- **Mélanger des licences sans regarder.** Narsil Watch est sous GPL v3, et son code ne suit pas les règles de ce guide.
+- **Prendre un résumé pour la licence.** Copiez le texte depuis le dépôt ; ne le paraphrasez pas.
 
-Avant de partager, vérifiez que votre dossier contient le texte de la licence, que `plugin.json` nomme la licence, et que chaque fichier adapté indique d’où il provient et ce qui a changé.
+Avant de partager, vérifiez que votre dossier contient le texte de la licence avec la mention d’origine, que `plugin.json` nomme la licence, et que chaque fichier adapté indique d’où il provient.
 
 ## Pour aller plus loin
 
-Lisez le fichier `LICENSE` de l’un ou l’autre dépôt pour le texte intégral ; les sections 2, 4, 5 et 6 sont celles résumées ici. La section consacrée à la licence, à la fin de chaque README, en donne le résumé propre au projet : vous pouvez utiliser, étudier, modifier et partager le mod, et une version modifiée que vous distribuez doit elle aussi être publiée en open source sous la même licence, sans garantie. Les guides de ce site suivent la même pratique : chaque extrait adapté de Narsil nomme son dépôt et son fichier, et chaque guide liste ces fichiers dans ses sources.
+Lisez le fichier `LICENSE` de Narsil Mastermind : il est court, et c’est le seul texte qui compte. La section License du README termine le document par un unique lien vers lui. Les guides de ce site suivent la même pratique : chaque extrait adapté de Narsil Mastermind nomme son dépôt et son fichier, et chaque guide liste ces fichiers dans ses sources.
 
 Savoir si un mod que vous écrivez de zéro, après avoir lu le code de Narsil, constitue une œuvre fondée sur celui-ci est une question juridique à laquelle ce guide ne répond pas.

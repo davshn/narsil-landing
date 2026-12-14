@@ -21,7 +21,7 @@ sources:
 
 ## O que faz
 
-O Narsil para Android é um app de celular que junta duas coisas num só lugar: o app web do Claude, o `claude.ai`, e os alertas que o [mod Narsil](/pt/mods/pet/phone-and-watch/) envia ao seu celular. Você o abre como qualquer app. Dentro, vê o `claude.ai` de verdade, com a sua conta conectada, então pode aprovar permissões, responder perguntas, enviar arquivos e ler conversas inteiras como sempre. Por cima dele, a Narsil acrescenta os seus próprios toques:
+O Narsil para Android é um app de celular que junta duas coisas num só lugar: o app web do Claude, o `claude.ai`, e os alertas que o [mod Narsil](https://github.com/davshn/narsil-pet) envia ao seu celular. Você o abre como qualquer app. Dentro, vê o `claude.ai` de verdade, com a sua conta conectada, então pode aprovar permissões, responder perguntas, enviar arquivos e ler conversas inteiras como sempre. Por cima dele, a Narsil acrescenta os seus próprios toques:
 
 - **As cores da Narsil.** O Claude veste a paleta de mar noturno da Narsil Skin, clara das 6:00 às 17:59 e escura no resto do dia, seja qual for a aparência que você escolheu no Claude ([guia 5](/pt/android/colors-and-mode/)).
 - **A faixa.** Logo acima da caixa onde você escreve, uma faixa mostra a conversa aberta: a Narsil na pose do estado, o estado (`TRABAJANDO` (trabalhando), `TE NECESITA` (precisa de você), `TERMINADA` (terminada) ou `EN REPOSO` (em repouso)), o contexto usado, a contagem regressiva do cache e a última coisa que o Claude disse ([guia 3](/pt/android/conversation-band/)).
@@ -70,7 +70,7 @@ O app lê dois tópicos no [ntfy.sh](https://ntfy.sh), ambos criados pelo mod Na
 - **O seu tópico**, como `narsil-0000000000example0`, onde o mod publica um alerta quando uma conversa termina, precisa de você ou falha.
 - **`<seu tópico>-estado`** ("estado"), onde o mod publica um estado silencioso quando um turno termina e a cada pergunta: o nível da Narsil, o desenho dela no estágio dela, quanto dura um cache e a contagem do ntfy.sh das mensagens do dia.
 
-O mod só envia os dois enquanto você escreve ao Claude pelo Remote Control, ou seja, do celular ou da web. Assim que você volta a escrever na mesa, ele para. Ele também se limita a 200 mensagens por dia, abaixo da cota gratuita do ntfy.sh. [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/) explica o lado do mod por completo.
+O mod só envia os dois enquanto você escreve ao Claude pelo Remote Control, ou seja, do celular ou da web. Assim que você volta a escrever na mesa, ele para. Ele também se limita a 200 mensagens por dia, abaixo da cota gratuita do ntfy.sh. [O README do narsil-pet](https://github.com/davshn/narsil-pet) explica o lado do mod por completo.
 
 Sem o mod, o app continua funcionando como o Claude nas cores da Narsil, e a faixa continua mostrando o estado, o contexto, o cache e o último evento de cada conversa, e o bloco os seus limites: isso vem do próprio `claude.ai`. O que você perde é o que só o seu computador sabe: os alertas, o nível da Narsil, o estágio dela nos desenhos (o ícone do próprio app fica no lugar), a contagem do ntfy.sh e a duração real do cache (a faixa assume 60 minutos).
 
@@ -286,5 +286,5 @@ Uma notificação deve chegar em um ou dois segundos. Depois, escreva de novo o 
 - O [guia 2](/pt/android/webview-host/) abre o hospedeiro da WebView: como os scripts são montados e como a página fala com o app.
 - O [guia 6](/pt/android/alerts-service/) acompanha um alerta do ntfy.sh até a área de notificações.
 - O [guia 7](/pt/android/encryption-and-settings/) explica a chave, as configurações e o que quem lê o seu tópico ainda consegue ver.
-- O lado do mod está em [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/). O mesmo estado `-estado` também alimenta o [Narsil Watch](/pt/watch/what-it-is/).
+- O lado do mod está em [o README do narsil-pet](https://github.com/davshn/narsil-pet). O mesmo estado `-estado` também alimenta o [Narsil Watch](/pt/watch/what-it-is/).
 - O código-fonte está em [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

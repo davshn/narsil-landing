@@ -3,17 +3,17 @@ title: 'Superficies: terminal, escritorio, VS Code y móvil'
 description: Dónde dibuja un mod, qué elementos tiene cada superficie y cómo escribir un hook de dibujo que funcione en la terminal, la aplicación de escritorio, VS Code y la aplicación móvil.
 route: mods
 order: 4
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: check
-    path: hooks/register.tsx
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: hooks/window.ts
+  - repo: mastermind
+    path: app/main.cjs
 ---
 
 ## Qué hace
@@ -103,7 +103,7 @@ export const register: Register = (on) => {
 
 ### 2. Usa un elemento solo donde la superficie lo tiene
 
-Cuando un árbol necesita un elemento que falta en algunas superficies, comprueba la tabla en lugar de darlo por hecho. Esto está adaptado del hook de `Pane` en el `hooks/register.tsx` de narsil-check, que muestra un SVG solo donde hay `Svg` y un campo de texto en todas partes salvo en el móvil:
+Cuando un árbol necesita un elemento que falta en algunas superficies, comprueba la tabla en lugar de darlo por hecho. Esto sigue la regla del archivo de declaraciones: dibuja un campo de texto solo donde la superficie tenga `Input` y no sea el móvil, y recurre a texto en todas las demás.
 
 ```tsx
 on('ui.render', { component: 'Pane', requestId: 'notes' }, async ($, e) => {
@@ -154,6 +154,8 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
 
 ## Para ir más lejos
 
-El README de narsil-pet dice que su banda, sus animaciones, sus consejos y sus barras de uso funcionan allí donde Claude Code los dibuja, y enumera la terminal, la aplicación de escritorio, VS Code y la aplicación móvil. Su voz, sus notificaciones y su ventana flotante se ejecutan en el ordenador donde corre la sesión, así que dependen de ese sistema y no de la superficie. Su hook `ui.render` sobre `AbovePrompt` en `hooks/register.tsx` registra qué superficies pidieron la banda, y `surfaceReport` combina ese dato con `$.session.surfaces()`.
+Narsil Mastermind es un mod que no dibuja en ninguna de estas superficies. Su carpeta `hooks/` nunca llama a `$.ui` y no registra ningún hook `ui.render`; la interfaz es una app de Electron propia, en `app/` (`app/main.cjs` crea su `BrowserWindow`). La tabla de estructura del README describe la ventana como "the Electron app" (la app de Electron): el mapa mental en vivo de una sesión, los paneles a su alrededor, el chat y una tarjeta por cada permiso o pregunta que te espera.
 
-El README de narsil-check tiene una tabla por superficie: las secciones de actualizaciones, vulnerabilidades y tareas pendientes funcionan en todas las superficies, la aplicación móvil no tiene un campo para escribir tareas (se añaden pidiéndoselo a Claude), y las secciones de entorno, conectores y control remoto solo aparecen en la aplicación de escritorio, porque se leen de los propios servidores MCP de la aplicación de escritorio. En `hooks/register.tsx`, el hook de `Pane` obtiene `Svg` e `Input` de la tabla como en el paso 2.
+El mod y la ventana hablan a través de un hub local. El mod le informa de cada sesión (`hooks/register.tsx`), y arranca él mismo la ventana desde `hooks/window.ts` cuando trabajas en la aplicación de escritorio de Claude: `openWindow` comprueba que Electron está instalado junto al mod y lo lanza desacoplado con PowerShell. Esto funciona solo en Windows, y el README dice que la ventana se abre cuando "Electron is installed beside the mod" (Electron está instalado junto al mod), lo que exige un `npm install` único en `app/`.
+
+Los dos diseños difieren en dónde vive la interfaz. Un mod que dibuja con `ui.render` está limitado a los elementos de cada superficie, y aparece en las superficies que tiene la sesión. Una ventana propia no está limitada por ellas, pero es un programa aparte que instalas y arrancas junto al mod. Para lo que Narsil Mastermind hace dentro de Claude Code mismo (informes, permisos, preguntas, prompts), mira "De qué está hecho un mod".

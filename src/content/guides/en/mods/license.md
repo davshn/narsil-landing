@@ -1,65 +1,62 @@
 ---
-title: 'Reusing Narsil code: the GPL v3'
-description: Both Narsil mods are licensed GPL-3.0-or-later. What that means when you study, change, or share code taken from them.
+title: 'Reusing Narsil code: the MIT license'
+description: Narsil Mastermind is licensed MIT. What that means when you study, change, or share code taken from it, and the notices you must keep.
 route: mods
 order: 5
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: LICENSE
-  - repo: pet
+  - repo: mastermind
     path: .claude-plugin/plugin.json
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: check
-    path: LICENSE
-  - repo: check
-    path: .claude-plugin/plugin.json
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: hooks/map/LICENSE-lot-map.txt
+  - repo: mastermind
+    path: hooks/map/classify.ts
 ---
 
 ## What it does
 
-narsil-pet and narsil-check are open source, and the guides on this site quote and adapt their code. When you ask Claude to build a mod based on these guides, the result may include code taken from them. This guide explains, in plain terms, what their license lets you do with that code and what it asks of you when you pass it on.
+Narsil Mastermind is open source, and the guides on this site quote and adapt its code. When you ask Claude to build a mod based on these guides, the result may include code taken from it. This guide explains, in plain terms, what its license lets you do with that code and what it asks of you when you pass it on.
 
-This is not legal advice. It summarizes the license text that ships with both mods. For a decision that matters, read the full license and ask a lawyer.
+This is not legal advice. It summarizes the license text that ships with the mod. For a decision that matters, read the full license and ask a lawyer.
 
 ## How it works inside
 
-Both mods carry the same license:
+Narsil Mastermind is licensed under the MIT License:
 
-- `plugin.json` sets `"license": "GPL-3.0-or-later"`.
-- The repository's `LICENSE` file is the full text of the GNU General Public License, version 3.
-- The README says the mod may be redistributed and modified under the GPL v3 or, at your option, any later version published by the Free Software Foundation.
+- `plugin.json` sets `"license": "MIT"`.
+- The repository's `LICENSE` file is the MIT License, "Copyright (c) 2026 Davshn".
+- The README ends with a License section that points to that file.
 
-The license separates two situations:
+The license grants permission, free of charge, to use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software. It attaches one condition and one disclaimer:
 
-| Situation                                                              | What the GPL v3 says                                                                                                        |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| You use or change the code without giving copies to anyone             | You may make, run and change it without conditions, as long as your license remains in force (section 2).                   |
-| You convey it: give or make copies available to others, changed or not | Conditions apply (sections 4 to 6). Interacting with a program over a network without transferring a copy is not conveying. |
+| Part               | What the MIT License says                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| The condition      | "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."           |
+| The disclaimer     | The software is provided "as is", without warranty of any kind, and the authors are not liable for claims or damages arising from its use. |
+| What it leaves out | No duty to publish your own source, no duty to keep the same license for your changes, and no duty to say what you changed.                |
 
-When you convey the code, the main conditions are:
+So, unlike a copyleft license, MIT lets you take code into a mod of your own, keep it private or publish it under another license, as long as the copyright notice and the permission notice travel with the code you took.
 
-- **Unchanged source (section 4):** keep the copyright and license notices intact, keep the notices that there is no warranty, and give recipients a copy of the license.
-- **Modified source (section 5):** the work must carry "prominent notices stating that you modified it", with a relevant date; it must say it is released under this license; and you must license the entire work, as a whole, under the GPL v3 to anyone who gets a copy.
-- **Other forms (section 6):** conveying the work in a non-source form requires also conveying its corresponding source.
+Narsil Mastermind itself carries code from another MIT project. Its mind map's classification rules are ported from [lot-map](https://github.com/alexeyw/lot-map), "Copyright (c) 2026 Aleksei Volodin". The notice is kept in `hooks/map/LICENSE-lot-map.txt` (and a copy in `app/renderer/map/`), and the files that carry that code say so in their headers; `hooks/map/classify.ts` begins with "Ported from lot-map's hooks/classify.ts" and the project's address. That is the practice this guide teaches: the notice of the original author stays with the code.
 
-A mod is distributed as its source files, so in practice sharing a mod built from Narsil code means sharing that source under the GPL v3.
+The other Narsil projects use other licenses. Narsil for Android is also MIT. Narsil Watch is GPL v3 (its `LICENSE` is the GNU General Public License, version 3): code taken from it must be shared under the GPL v3 if you convey it, which is a stricter condition than the one in this guide. Check the `LICENSE` file of any project before you take code from it.
 
 ## Build it with Claude
 
 Preparing a mod for sharing is a good job for Claude: it is careful, repetitive work. Ask:
 
-> My Claude Code mod `my-band` includes code adapted from narsil-pet (https://github.com/davshn/narsil-pet), which is licensed GPL-3.0-or-later. Prepare it for sharing: add the GPL v3 text as `LICENSE`, copied from the `LICENSE` file of narsil-pet, not written from memory; set `"license": "GPL-3.0-or-later"` in `.claude-plugin/plugin.json`; and at the top of every file with code from narsil-pet, add a comment naming the original repository and file, what I changed with today's date, and the license. Keep any notices that were already there. Then run `claude plugin validate` and tell me whether it still reports `LICENSE_MISSING`.
+> My Claude Code mod `my-band` includes code adapted from Narsil Mastermind (https://github.com/davshn/narsil-mastermind), which is licensed MIT. Prepare it for sharing: add a `LICENSE` file with the MIT text and my own copyright line, plus the copyright line and permission notice of the original; set `"license"` in `.claude-plugin/plugin.json`; and at the top of every file with code from Narsil Mastermind, add a comment naming the original repository and file and the license. Keep any notices that were already there. Then run `claude plugin validate` and tell me whether it still reports `LICENSE_MISSING`.
 
 When Claude answers, check:
 
-1. `LICENSE` holds the full GPL v3 text, not a summary. Compare its first lines with the `LICENSE` of narsil-pet.
-2. `plugin.json` says `GPL-3.0-or-later`.
-3. Each adapted file names its source and what changed.
+1. The original notice is present: "Copyright (c) 2026 Davshn" and the permission notice, copied from the `LICENSE` of Narsil Mastermind, not written from memory.
+2. `plugin.json` names the license of your mod.
+3. Each adapted file names its source.
 4. `claude plugin validate` no longer reports `LICENSE_MISSING`.
 
 Claude can write the notices, but the decision to share, and how, is yours. Neither Claude nor this guide gives legal advice.
@@ -68,52 +65,62 @@ Claude can write the notices, but the decision to share, and how, is yours. Neit
 
 The steps below explain why each change is needed, so you can check Claude's work and explain it to others.
 
-### 1. Decide whether you will share it
+### 1. Keep the notice
 
-If the mod stays on your machine, the conditions for conveying do not apply. Once you publish a repository, send a `.plugin` file or hand the folder to someone, they do.
+The one condition of the MIT License is that the copyright notice and the permission notice stay with copies and with substantial portions of the code. Put both in your `LICENSE` file, under your own line if you also hold a copyright:
 
-### 2. Keep the license
+```text
+MIT License
 
-Ship the GPL v3 text as a `LICENSE` file and set the license in your manifest:
+Copyright (c) 2026 Davshn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, ...
+```
+
+Copy the whole text from the `LICENSE` of the repository, from the first line to the last. The excerpt above is shortened here only to save space.
+
+### 2. Set the license in your manifest
 
 ```json
 {
   "name": "my-band",
   "version": "0.1.0",
-  "description": "A status band adapted from narsil-pet",
-  "license": "GPL-3.0-or-later"
+  "description": "A status band adapted from Narsil Mastermind",
+  "license": "MIT"
 }
 ```
 
-Keep "or later" only if you keep the option the original gives. Do not replace the license with a more permissive one for the parts that come from Narsil.
+The license of your mod may differ from MIT. Whatever you choose, the notice of the original stays with the code you took.
 
-### 3. Mark what you took and what you changed
+### 3. Mark what you took
 
-Name the source and the change near the code. A header like this one covers attribution, the link to the repository and the notice of modification:
+Name the source near the code. A header like this one covers attribution and the link to the repository; it is the same form that `hooks/map/classify.ts` uses for its own source:
 
 ```ts
-// Adapted from narsil-pet (https://github.com/davshn/narsil-pet), hooks/register.tsx.
-// Changed 2026-11-17: renamed the band and removed the floating window.
-// Licensed under the GNU General Public License, version 3 or later.
+// Adapted from Narsil Mastermind (https://github.com/davshn/narsil-mastermind, MIT,
+// Copyright (c) 2026 Davshn), hooks/register.tsx. Renamed the band and removed the hub.
 ```
 
-Keep any notices that were already in the files you copied.
+The MIT License does not require you to describe your changes, but saying what you changed helps whoever reads the file after you. Keep any notices that were already in the files you copied. If a file you copy already carries a notice from another author, as the files of the mind map do, that notice stays too.
 
-### 4. Make the source available
+### 4. Check what you did not write
 
-Publish the full source of the mod you share, not only the files you took from Narsil. The license applies to the whole work.
+Narsil Mastermind carries code from other authors, and their notices travel with it. Before you copy a file, read its header and look for a `LICENSE-*.txt` beside it. Copy that notice together with the code.
 
 ## Common mistakes and how to test it
 
 - **Shipping without a license file.** `claude plugin validate` reports `LICENSE_MISSING` among the plugin directory checks when there is no `LICENSE` file and no `license` in `plugin.json`. Run it before you share.
-- **Relicensing copied code.** Code taken from Narsil cannot be shared under MIT, Apache or a proprietary license.
-- **Dropping the attribution.** Removing the link to the original repository or the notice that you changed the code goes against the notice conditions.
-- **Sharing only part of the source.** Recipients must be able to get the source of the whole mod.
+- **Dropping the notice.** Removing the copyright line or the permission text of the original is the one thing the MIT License does not allow.
+- **Missing a third-party notice.** A file taken from Narsil Mastermind may itself carry code from someone else. Read its header.
+- **Mixing licenses without looking.** Narsil Watch is GPL v3, and its code does not follow the rules of this guide.
+- **Treating a summary as the license.** Copy the text from the repository; do not paraphrase it.
 
-Before you share, check that your folder has the license text, that `plugin.json` names the license, and that each adapted file says where it came from and what changed.
+Before you share, check that your folder has the license text with the original notice, that `plugin.json` names the license, and that each adapted file says where it came from.
 
 ## Going further
 
-Read the `LICENSE` file in either repository for the full text; sections 2, 4, 5 and 6 are the ones summarized here. The license section at the end of each README gives the project's own short summary: you may use, study, change and share the mod, and a modified version you distribute must also be published as open source under the same license, with no warranty. The guides on this site follow the same practice: every snippet adapted from Narsil names its repository and file, and each guide lists those files under its sources.
+Read the `LICENSE` file of Narsil Mastermind: it is short, and it is the only text that counts. The README's License section ends the document with a single link to it. The guides on this site follow the same practice: every snippet adapted from Narsil Mastermind names its repository and file, and each guide lists those files under its sources.
 
 Whether a mod you write from scratch, after reading Narsil's code, counts as a work based on it is a legal question this guide does not answer.

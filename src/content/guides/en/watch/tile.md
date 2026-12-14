@@ -347,5 +347,5 @@ On the watch: install the app, add the tile, and run `/narsil movil prueba` in C
 - Read `tile/NarsilTileService.kt` in [narsil-watch](https://github.com/davshn/narsil-watch).
 - The ring could mark where the limit resets: the state carries `resetsAt` for each limit, and the tile does not use it yet.
 - Since the count of conversations that need you comes from at most 8 sessions, a computer with many failed conversations could push a waiting one off the list. The ranking puts errors first, so that would take nine or more conversations.
-- How the state reaches the watch: [Reading Narsil's state](/en/watch/reading-the-state/). The mod's side: [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/).
+- How the state reaches the watch: [Reading Narsil's state](/en/watch/reading-the-state/). The mod's side: [narsil-pet's README](https://github.com/davshn/narsil-pet).
 - Next: [The complication](/en/watch/complication/), the 5-hour limit on any watch face.

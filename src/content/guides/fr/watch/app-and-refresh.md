@@ -424,4 +424,4 @@ Sur la montre :
 - Gérez aussi `onNewIntent`, pour que la configuration par `adb` fonctionne pendant que l’application est ouverte.
 - Validez le sujet sur l’écran de configuration. Les sujets du mod sont `narsil-` suivi de 20 caractères hexadécimaux, tels que `newTopic` dans `hooks/phone.ts` de narsil-pet les crée.
 - Ajoutez un test pour les extras de configuration avec un faux dépôt, ou déplacez-les dans une fonction pure qui renvoie ce qu’il faut enregistrer.
-- Le côté du mod pour le sujet et la clé : [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/). Tout le chemin depuis le début : [Ce qu’est Narsil Watch](/fr/watch/what-it-is/), [Lire l’état de Narsil](/fr/watch/reading-the-state/), [La tuile](/fr/watch/tile/) et [La complication](/fr/watch/complication/).
+- Le côté du mod pour le sujet et la clé : [le README de narsil-pet](https://github.com/davshn/narsil-pet). Tout le chemin depuis le début : [Ce qu’est Narsil Watch](/fr/watch/what-it-is/), [Lire l’état de Narsil](/fr/watch/reading-the-state/), [La tuile](/fr/watch/tile/) et [La complication](/fr/watch/complication/).

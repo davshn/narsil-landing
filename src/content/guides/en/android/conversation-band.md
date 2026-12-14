@@ -109,7 +109,7 @@ The context and the cache share one coloring, from `levelColor` in `lib/state.js
 
 The start is Claude's last event, not the conversation's last event, because, as the comment says, opening the page makes events of its own, and the countdown would start over each time you looked.
 
-How long a cache lasts is the mod's to know: `cacheMinutesOf` takes `cacheMinutes` from the mod's last state ([The cache clock](/en/mods/pet/cache-clock/) explains how the mod decides). Without a state, it assumes 60 minutes, "an hour on a plan", in the code's words. So read `🧊 38 min` as "about 38 minutes": the cache really starts at the request, not at the reply, and without the mod a 5-minute cache shows as 60.
+How long a cache lasts is the mod's to know: `cacheMinutesOf` takes `cacheMinutes` from the mod's last state ([narsil-pet's README](https://github.com/davshn/narsil-pet) explains how the mod decides). Without a state, it assumes 60 minutes, "an hour on a plan", in the code's words. So read `🧊 38 min` as "about 38 minutes": the cache really starts at the request, not at the reply, and without the mod a 5-minute cache shows as 60.
 
 ### Narsil's picture: the pose from the page, the stage from the mod
 
@@ -342,6 +342,6 @@ Open a conversation: within a second the strip's Narsil should show stage 3 in t
 
 - [Guide 4](/en/android/sidebar/) covers the block in the side menu, where a tap on Narsil opens the settings.
 - [Guide 6](/en/android/alerts-service/) explains `NtfyStream`, the class that follows `-estado` here and your topic for the alerts.
-- Inside Claude Code, Narsil shows the same states with her own rules: see [The cache clock](/en/mods/pet/cache-clock/) and [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) for the `-estado` fields.
+- Inside Claude Code, Narsil shows the same states with her own rules: see [narsil-pet's README](https://github.com/davshn/narsil-pet) for the cache and the `-estado` fields.
 - The same state also reaches a watch: [Narsil Watch](/en/watch/what-it-is/).
 - The source is at [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

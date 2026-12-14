@@ -3,17 +3,21 @@ title: De quoi se compose un mod
 description: Les trois fichiers d’un mod Claude Code, la fonction register et ses hooks, et le plus petit mod qui affiche quelque chose à l’écran.
 route: mods
 order: 1
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: .claude-plugin/plugin.json
-  - repo: pet
+  - repo: mastermind
     path: hooks/hooks.json
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: pet
+  - repo: mastermind
     path: types/index.d.ts
+  - repo: mastermind
+    path: hooks/idea/register.ts
+  - repo: mastermind
+    path: hooks/boss/register.ts
 ---
 
 ## Ce que ça fait
@@ -217,4 +221,4 @@ La ligne `gating hook without .catch` est un constat, pas un échec : `tool.call
 
 ## Pour aller plus loin
 
-narsil-pet suit la même structure. Son `.claude-plugin/plugin.json` définit `"license": "GPL-3.0-or-later"`, `repository` et `"types": "./types/index.d.ts"`. Son `hooks/hooks.json` est la même ligne unique que ci-dessus. Son `hooks/register.tsx` exporte `register` et enregistre un hook par événement, à commencer par `session.start`, qui enregistre la commande `/narsil`, restaure les préférences depuis `$.store` et démarre ses minuteurs avant de retourner `next(e)`. Son `types/index.d.ts` exporte les types du mod (`Mood`, `Pet`, `Prefs` et d’autres) et déclare chaque clé de `$.state` sous `PluginState['narsil-pet']`.
+Narsil Mastermind suit la même structure. Son `.claude-plugin/plugin.json` définit `"license": "MIT"` et `"types": "./types/index.d.ts"`. Son `hooks/hooks.json` est la même ligne unique que ci-dessus. Son `hooks/register.tsx` exporte `register` et enregistre un hook par événement. `session.start` enregistre la commande `/mastermind`, démarre ses minuteurs et appelle une fonction de démarrage pour chaque partie (le facilitateur de projet, l’orchestrateur, l’outil d’avertissements et l’outil de propositions) avant de retourner `next(e)` ; les hooks du facilitateur et de l’orchestrateur sont ajoutés par `registerIdea(on)` et `registerBoss(on)`, depuis `hooks/idea/register.ts` et `hooks/boss/register.ts`. Son `types/index.d.ts` exporte les types du mod (`Project`, `Idea`, `Brief` et d’autres) et déclare ses quatre valeurs de `$.state` (`idea`, `boss`, `work` et `proposals`) sous `PluginState['narsil-mastermind']`.

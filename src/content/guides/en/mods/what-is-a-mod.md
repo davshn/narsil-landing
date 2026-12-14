@@ -3,17 +3,21 @@ title: What a mod is made of
 description: The three files of a Claude Code mod, the register function and its hooks, and the smallest mod that shows something on screen.
 route: mods
 order: 1
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: .claude-plugin/plugin.json
-  - repo: pet
+  - repo: mastermind
     path: hooks/hooks.json
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: pet
+  - repo: mastermind
     path: types/index.d.ts
+  - repo: mastermind
+    path: hooks/idea/register.ts
+  - repo: mastermind
+    path: hooks/boss/register.ts
 ---
 
 ## What it does
@@ -22,7 +26,7 @@ A mod is a Claude Code plugin made of hooks. A hook is a function that Claude Co
 
 In this guide you will ask Claude to build a small mod called `greeter`. It shows a short message (a toast) when a session starts and counts tool calls in its status line. Along the way you will learn which files every mod needs and what the `register` function does, so you can tell whether what Claude wrote is right.
 
-The mod API is early access and changes between releases. Everything here was checked against Claude Code 2.1.325 and its declaration file, `claude-code.d.ts`. When your build is newer, that file is the authority.
+The mod API is early access and changes between releases. Everything here was checked against Claude Code 2.1.332 and its declaration file, `claude-code.d.ts`. When your build is newer, that file is the authority.
 
 ## How it works inside
 
@@ -217,4 +221,4 @@ The `gating hook without .catch` line is a fact, not a failure: `tool.call` is a
 
 ## Going further
 
-narsil-pet follows the same layout. Its `.claude-plugin/plugin.json` sets `"license": "GPL-3.0-or-later"`, `repository` and `"types": "./types/index.d.ts"`. Its `hooks/hooks.json` is the same one line as above. Its `hooks/register.tsx` exports `register` and registers one hook per event, starting with `session.start`, which registers the `/narsil` command, restores preferences from `$.store` and starts its timers before returning `next(e)`. Its `types/index.d.ts` exports the mod's types (`Mood`, `Pet`, `Prefs` and others) and declares every `$.state` key under `PluginState['narsil-pet']`.
+Narsil Mastermind follows the same layout. Its `.claude-plugin/plugin.json` sets `"license": "MIT"` and `"types": "./types/index.d.ts"`. Its `hooks/hooks.json` is the same one line as above. Its `hooks/register.tsx` exports `register` and registers one hook per event. `session.start` registers the `/mastermind` command, starts its timers, and calls one start function for each part (the project facilitator, the orchestrator, the warnings tool and the proposals tool) before returning `next(e)`; the hooks of the facilitator and the orchestrator are added by `registerIdea(on)` and `registerBoss(on)`, from `hooks/idea/register.ts` and `hooks/boss/register.ts`. Its `types/index.d.ts` exports the mod's types (`Project`, `Idea`, `Brief` and others) and declares its four `$.state` values (`idea`, `boss`, `work` and `proposals`) under `PluginState['narsil-mastermind']`.

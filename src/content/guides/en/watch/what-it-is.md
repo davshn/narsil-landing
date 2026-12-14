@@ -31,7 +31,7 @@ Narsil Watch is a Wear OS app. It puts two things on your wrist: how much of Cla
 
 The app speaks Spanish, like Narsil herself. The states it shows are hers: `TRABAJANDO` (working), `PARADA` (idle), `TE NECESITA` (needs you), `TERMINADA` (done) and `ERROR`.
 
-It needs **no server** and **no Claude token**. It never talks to Claude. It reads a small state that the Narsil mod on your computer already publishes for your phone, on a private [ntfy.sh](https://ntfy.sh) topic. [Reading Narsil's state](/en/watch/reading-the-state/) explains that state, and [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) explains how the mod sends it.
+It needs **no server** and **no Claude token**. It never talks to Claude. It reads a small state that the Narsil mod on your computer already publishes for your phone, on a private [ntfy.sh](https://ntfy.sh) topic. [Reading Narsil's state](/en/watch/reading-the-state/) explains that state, and [narsil-pet's README](https://github.com/davshn/narsil-pet) explains how the mod sends it.
 
 > **Experimental.** The watch only knows what the mod last published, and the mod publishes only when a turn ends (or a question comes) while you are away from the computer, within ntfy.sh's free daily room. At your desk the watch keeps showing an old reading. It asks for a new one at most every 15 minutes, ntfy.sh keeps a message only for a while, and the app is a debug build you install yourself over `adb`, version `0.1.0`. Any change in the shape of the mod's state can break it.
 
@@ -315,7 +315,7 @@ To test the whole path end to end:
 ## Going further
 
 - Read the source at [github.com/davshn/narsil-watch](https://github.com/davshn/narsil-watch).
-- [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) covers the mod's side: the topic, the daily count and the key.
+- [narsil-pet's README](https://github.com/davshn/narsil-pet) covers the mod's side: the topic, the daily count and the key.
 - [Narsil for Android](/en/android/what-it-is/) is the phone app that mirrors the alerts to the watch.
 - Next in this path: [Reading Narsil's state](/en/watch/reading-the-state/), how the watch fetches, opens and keeps the state.
 - Then [the tile](/en/watch/tile/), [the complication](/en/watch/complication/) and [the app and its refresh](/en/watch/app-and-refresh/).

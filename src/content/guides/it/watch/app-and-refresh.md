@@ -424,4 +424,4 @@ Sull'orologio:
 - Gestisci anche `onNewIntent`, così la configurazione via `adb` funziona mentre l'app è aperta.
 - Valida il topic nella schermata di configurazione. I topic della mod sono `narsil-` seguito da 20 caratteri esadecimali, come li crea `newTopic` in `hooks/phone.ts` di narsil-pet.
 - Aggiungi un test per gli extra di configurazione con un repository finto, o spostali in una funzione pura che restituisca cosa salvare.
-- Il lato della mod del topic e della chiave: [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/). L'intero percorso dall'inizio: [Cos'è Narsil Watch](/it/watch/what-it-is/), [Leggere lo stato di Narsil](/it/watch/reading-the-state/), [Il tile](/it/watch/tile/) e [La complicazione](/it/watch/complication/).
+- Il lato della mod del topic e della chiave: [il README di narsil-pet](https://github.com/davshn/narsil-pet). L'intero percorso dall'inizio: [Cos'è Narsil Watch](/it/watch/what-it-is/), [Leggere lo stato di Narsil](/it/watch/reading-the-state/), [Il tile](/it/watch/tile/) e [La complicazione](/it/watch/complication/).

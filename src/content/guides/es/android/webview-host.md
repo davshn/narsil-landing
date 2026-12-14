@@ -401,5 +401,5 @@ Para probar el constructor del script sin móvil, ejecuta `./gradlew testDebugUn
 - La [guía 3](/es/android/conversation-band/) sigue el estado desde el canal de la app hasta la franja encima de la caja de texto.
 - La [guía 5](/es/android/colors-and-mode/) explica por qué el primer grupo de scripts se ejecuta enseguida y cómo evitan los colores un destello.
 - La [guía 7](/es/android/encryption-and-settings/) cubre la configuración que abre el puente, y por qué el tema y la clave se quedan fuera de la página.
-- Del lado del mod, [Avisos en el móvil y el reloj](/es/mods/pet/phone-and-watch/) describe el estado `-estado` que lleva el canal.
+- Del lado del mod, [el README de narsil-pet](https://github.com/davshn/narsil-pet) describe el estado `-estado` que lleva el canal.
 - El código fuente está en [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

@@ -401,5 +401,5 @@ To test the script builder without a phone, run `./gradlew testDebugUnitTest`: `
 - [Guide 3](/en/android/conversation-band/) follows the state from the app's channel into the band above the message box.
 - [Guide 5](/en/android/colors-and-mode/) explains why the first script group runs at once and how the colors avoid a flash.
 - [Guide 7](/en/android/encryption-and-settings/) covers the settings the bridge opens, and why the topic and the key stay out of the page.
-- On the mod's side, [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) describes the `-estado` state the channel carries.
+- On the mod's side, [narsil-pet's README](https://github.com/davshn/narsil-pet) describes the `-estado` state the channel carries.
 - The source is at [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

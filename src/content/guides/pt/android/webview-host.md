@@ -401,5 +401,5 @@ Para testar o montador de script sem um celular, execute `./gradlew testDebugUni
 - O [guia 3](/pt/android/conversation-band/) acompanha o estado desde o canal do app até a faixa acima da caixa de mensagem.
 - O [guia 5](/pt/android/colors-and-mode/) explica por que o primeiro grupo de scripts roda na hora e como as cores evitam um clarão.
 - O [guia 7](/pt/android/encryption-and-settings/) trata das configurações que a ponte abre, e de por que o tópico e a chave ficam fora da página.
-- Do lado do mod, [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/) descreve o estado `-estado` que o canal leva.
+- Do lado do mod, [o README do narsil-pet](https://github.com/davshn/narsil-pet) descreve o estado `-estado` que o canal leva.
 - O código-fonte está em [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).
