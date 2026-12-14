@@ -1,8 +1,8 @@
 # Narsil Workshop
 
-![Narsil Workshop: build Claude Code mods like Narsil](public/og/home.png)
+![Narsil Workshop: build Narsil Mastermind with Claude](public/og/home.png)
 
-A free, static, multilingual site that teaches, step by step, how to build Claude Code mods like [Narsil](https://github.com/davshn/narsil-pet) and [Narsil Check](https://github.com/davshn/narsil-check), and a Narsil desk bot with a body (an ESP32-P4 touch screen in the belly and a holographic ESP32-S3 head) that talks through Xiaozhi and Claude on your own server and shows GitHub pull requests and the Narsil status.
+A free, static, multilingual site that teaches, step by step, how to build Claude Code mods and [Narsil Mastermind](https://github.com/davshn/narsil-mastermind) with Claude: a voice assistant for Claude Code with a mod in every session, a local hub, and a window with a live map of Claude’s work, projects, an orchestrator, and permissions you approve by voice. Two experimental paths cover [Narsil for Android](https://github.com/davshn/narsil-android) and [Narsil Watch](https://github.com/davshn/narsil-watch). The Narsil desk bot moved to Anduril, a separate mod whose guides will live at anduril.davshn.tech.
 
 Built on [landingTemplate](https://github.com/davshn/landingTemplate): **Astro 7**, **TypeScript**, **Tailwind CSS v4**, managed with **pnpm**. There is no backend and no analytics, and the site never asks for tokens or keys.
 
@@ -33,22 +33,22 @@ All optional. Configure them in `.env` (copy from `.env.example`).
 
 ```text
 src/
-  pages/[locale]/     index.astro (home), support.astro, mods/, bot/, android/, and watch/ guides, and tools/
+  pages/[locale]/     index.astro (home), support.astro, mods/ (fundamentals and mastermind/), android/, and watch/ guides, and tools/
   layouts/            BaseLayout (document shell), SiteLayout (header, language selector, footer), and GuideLayout
                       (path sidebar from 1024 px, "on this page" table of contents from 1280 px, both folded above the text on phones)
-  components/         ui/ primitives, sections/ (Hero, PathCards, NarsilStates, Showcase with tabs, Features, Header, Footer, LanguageSelector), guide/ (GuidePathList, GuideToc, GuideCurriculum, PathStages, BotArchitecture, GuideDots), tools/ (Preact islands)
+  components/         ui/ primitives, sections/ (Hero, PathCards, NarsilStates, Showcase with tabs, Features, Header, Footer, LanguageSelector), guide/ (GuidePathList, GuideToc, GuideCurriculum, PathStages, GuideDots), tools/ (Preact islands)
   i18n/               en, es, it, fr, pt (pt-BR) and the TranslationShape contract
-  tools/logic/        rules adapted from Narsil and Narsil Check for the tools (GPL-3.0-or-later)
-  utils/              donation, developer, repositories, CSP and URL helpers, and the bot server configuration generator
+  tools/logic/        rules adapted from Narsil for the XP and cache tools (GPL-3.0-or-later)
+  utils/              donation, developer, repositories, CSP and URL helpers
 odd/tasks/            feature documents (specs, tasks, and log)
 ```
 
 ## Open Graph images
 
-Each path has its own 1200 × 630 image in `public/og/` (`home`, `mods`, `pet`, `check`, `bot`, `tools`), and `src/utils/og-image.ts` picks it from the page path. To regenerate them from the Narsil art of [narsil-pet](https://github.com/davshn/narsil-pet):
+Each path has its own 1200 × 630 image in `public/og/` (`home`, `mods`, `mastermind`, `tools`), and `src/utils/og-image.ts` picks it from the page path. To regenerate them from the Narsil art of [narsil-mastermind](https://github.com/davshn/narsil-mastermind):
 
 ```bash
-pnpm og:images <narsil-pet>/assets/raw
+pnpm og:images <narsil-mastermind>/assets/narsil
 ```
 
 ## Locales
@@ -72,18 +72,16 @@ CI (`.github/workflows/quality.yml`) runs on a pull request only after the owner
 
 1. Base: five locales, layout, home, support, coffee button, and CI.
 2. Mod fundamentals and the guide content collection.
-3. Path 1: a status pet mod like Narsil.
-4. Path 2: a review panel mod like Narsil Check.
-5. Path 3: the Narsil desk bot (firmware in the public fork `davshn/narsil-bot`).
-6. Interactive tools.
-7. Experimental paths: Narsil for Android (`davshn/narsil-android`) and Narsil Watch (`davshn/narsil-watch`).
-8. SEO and polish.
+3. Path 1: Narsil Mastermind (it replaced the status pet, review panel, and desk bot paths).
+4. Interactive tools.
+5. Experimental paths: Narsil for Android (`davshn/narsil-android`) and Narsil Watch (`davshn/narsil-watch`).
+6. SEO and polish.
 
 ## License
 
 - Site code and example code written for the guides: MIT, see [`LICENSE`](LICENSE).
 - Guide text: CC BY-SA 4.0.
-- Code quoted or adapted from Narsil, Narsil Check, and Narsil Watch, including the tool logic in `src/tools/logic/`: GPL-3.0-or-later, the license of those projects.
-- Code quoted from Narsil for Android: MIT, the license of that project.
+- Code quoted or adapted from Narsil and Narsil Watch, including the tool logic in `src/tools/logic/`: GPL-3.0-or-later, the license of those projects.
+- Code quoted from Narsil Mastermind and Narsil for Android: MIT, the license of those projects.
 
 [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) says which material is which. This is not legal advice.
