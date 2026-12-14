@@ -55,10 +55,15 @@ export const it: TranslationShape = {
       ],
     },
     showcase: {
-      title: 'Narsil lontano dalla scrivania',
+      title: 'Narsil sulla scrivania, sul telefono e al polso',
       subtitle:
-        'Due app sperimentali portano Narsil sul telefono e al polso, con lo stato che la mod di Narsil pubblica sul tuo topic privato di ntfy.sh.',
+        'La finestra di Narsil Mastermind segue Claude sul tuo computer. Due app sperimentali portano Narsil sul telefono e al polso, con lo stato che la mod di Narsil pubblica sul tuo topic privato di ntfy.sh.',
       items: [
+        {
+          title: 'Narsil Mastermind',
+          text: 'La finestra sul tuo computer: la mappa dal vivo del lavoro di Claude con Narsil al centro, Brief e Ideas a sinistra, Conversaciones, Plan e Warnings a destra, e la chat sotto, con il microfono per dettare e l’altoparlante per la sua voce.',
+          alt: 'La finestra di Narsil Mastermind senza sessioni aperte: le dieci stazioni della mappa attorno a Narsil, in alto al centro; i pannelli Brief e Ideas a sinistra; Conversaciones, Plan e Warnings a destra, e la chat con la sua casella dei messaggi sotto.',
+        },
         {
           title: 'Narsil per Android',
           text: 'Un’app sperimentale che unisce claude.ai e Narsil su Android: nel menu laterale, il suo livello, i tuoi limiti di utilizzo e i messaggi ntfy del giorno; sopra la casella di testo, lo stato della conversazione aperta; e i suoi avvisi come notifiche, anche con l’app chiusa.',
@@ -72,7 +77,7 @@ export const it: TranslationShape = {
           alt: 'L’app Narsil Watch su uno schermo rotondo Wear OS: Narsil al livello 28 con 130 di 2800 XP, e i limiti di Claude, quello di 5 ore all’1 % con l’ora di azzeramento e quello settimanale al 5 %.',
         },
       ],
-      note: 'Le catture del telefono e dell’orologio sono reali, con i dati personali sfocati. Le illustrazioni di Narsil vengono da davshn/narsil-pet (GPL v3).',
+      note: 'La cattura della finestra è reale, fatta senza sessioni aperte. Le catture del telefono e dell’orologio sono reali, con i dati personali sfocati. Le illustrazioni di Narsil vengono da davshn/narsil-pet (GPL v3); le sue animazioni sono fatte in davshn/narsil-mastermind.',
     },
     aboutTitle: "Che cos'è Narsil Mastermind?",
     about: [

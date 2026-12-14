@@ -52,10 +52,15 @@ export const es: TranslationShape = {
       ],
     },
     showcase: {
-      title: 'Narsil lejos del escritorio',
+      title: 'Narsil en tu escritorio, tu móvil y tu muñeca',
       subtitle:
-        'Dos apps experimentales llevan a Narsil a tu móvil y a tu muñeca, con el estado que el mod de Narsil publica en tu tema privado de ntfy.sh.',
+        'La ventana de Narsil Mastermind sigue a Claude en tu computadora. Dos apps experimentales llevan a Narsil a tu móvil y a tu muñeca, con el estado que el mod de Narsil publica en tu tema privado de ntfy.sh.',
       items: [
+        {
+          title: 'Narsil Mastermind',
+          text: 'La ventana en tu computadora: el mapa en vivo del trabajo de Claude con Narsil en el centro, Brief e Ideas a la izquierda, Conversaciones, Plan y Warnings a la derecha, y el chat debajo, con el micrófono para dictar y el altavoz para su voz.',
+          alt: 'La ventana de Narsil Mastermind sin sesiones abiertas: las diez estaciones del mapa alrededor de Narsil, arriba en el centro; los paneles Brief e Ideas a la izquierda; Conversaciones, Plan y Warnings a la derecha, y el chat con su cuadro de mensaje debajo.',
+        },
         {
           title: 'Narsil para Android',
           text: 'Una app experimental que junta claude.ai y Narsil en Android: en el menú lateral, su nivel, tus límites de uso y los mensajes de ntfy del día; encima de la caja de texto, el estado de la conversación abierta; y sus avisos como notificaciones, incluso con la app cerrada.',
@@ -69,7 +74,7 @@ export const es: TranslationShape = {
           alt: 'La app Narsil Watch en una pantalla redonda de Wear OS: Narsil en el nivel 28 con 130 de 2800 XP, y los límites de Claude, el de 5 horas al 1 % con su hora de reinicio y el semanal al 5 %.',
         },
       ],
-      note: 'Las capturas del móvil y del reloj son reales, con los datos personales difuminados. El arte de Narsil viene de davshn/narsil-pet (GPL v3).',
+      note: 'La captura de la ventana es real, tomada sin sesiones abiertas. Las capturas del móvil y del reloj son reales, con los datos personales difuminados. El arte de Narsil viene de davshn/narsil-pet (GPL v3); sus animaciones se hacen en davshn/narsil-mastermind.',
     },
     aboutTitle: '¿Qué es Narsil Mastermind?',
     about: [

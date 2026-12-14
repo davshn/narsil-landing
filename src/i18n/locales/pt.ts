@@ -55,10 +55,15 @@ export const pt: TranslationShape = {
       ],
     },
     showcase: {
-      title: 'A Narsil longe da mesa',
+      title: 'A Narsil na sua mesa, no seu celular e no seu pulso',
       subtitle:
-        'Dois apps experimentais levam a Narsil ao seu celular e ao seu pulso, com o estado que o mod Narsil publica no seu tópico privado do ntfy.sh.',
+        'A janela do Narsil Mastermind acompanha o Claude no seu computador. Dois apps experimentais levam a Narsil ao seu celular e ao seu pulso, com o estado que o mod da Narsil publica no seu tópico privado do ntfy.sh.',
       items: [
+        {
+          title: 'Narsil Mastermind',
+          text: 'A janela no seu computador: o mapa ao vivo do trabalho do Claude com a Narsil no centro, Brief e Ideas à esquerda, Conversaciones, Plan e Warnings à direita, e o chat embaixo, com o microfone para ditar e o alto-falante para a voz dela.',
+          alt: 'A janela do Narsil Mastermind sem sessões abertas: as dez estações do mapa ao redor da Narsil, no alto do centro; os painéis Brief e Ideas à esquerda; Conversaciones, Plan e Warnings à direita, e o chat com sua caixa de mensagem embaixo.',
+        },
         {
           title: 'Narsil para Android',
           text: 'Um app experimental que junta o claude.ai e a Narsil no Android: no menu lateral, o nível dela, seus limites de uso e as mensagens do ntfy do dia; acima da caixa de texto, o estado da conversa aberta; e os avisos dela como notificações, mesmo com o app fechado.',
@@ -72,7 +77,7 @@ export const pt: TranslationShape = {
           alt: 'O app Narsil Watch numa tela redonda de Wear OS: a Narsil no nível 28 com 130 de 2800 XP, e os limites do Claude, o de 5 horas em 1 % com o horário de reinício e o semanal em 5 %.',
         },
       ],
-      note: 'As capturas do celular e do relógio são reais, com os dados pessoais desfocados. As ilustrações do Narsil vêm de davshn/narsil-pet (GPL v3).',
+      note: 'A captura da janela é real, feita sem sessões abertas. As capturas do celular e do relógio são reais, com os dados pessoais desfocados. As ilustrações da Narsil vêm de davshn/narsil-pet (GPL v3); suas animações são feitas em davshn/narsil-mastermind.',
     },
     aboutTitle: 'O que é o Narsil Mastermind?',
     about: [
