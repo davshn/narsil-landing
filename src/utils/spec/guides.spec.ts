@@ -39,15 +39,13 @@ describe('parseGuideId', () => {
 })
 
 describe('routeHref and guideHref', () => {
-  it('puts the fundamentals and both mod paths under /mods/ and the bot under /bot/', () => {
+  it('puts the fundamentals and Narsil Mastermind under /mods/ and each app at the root', () => {
     expect(routeHref('en', 'mods')).toBe('/en/mods/')
-    expect(routeHref('es', 'pet')).toBe('/es/mods/pet/')
-    expect(routeHref('fr', 'check')).toBe('/fr/mods/check/')
-    expect(routeHref('pt', 'bot')).toBe('/pt/bot/')
+    expect(routeHref('es', 'mastermind')).toBe('/es/mods/mastermind/')
     expect(routeHref('it', 'android')).toBe('/it/android/')
     expect(routeHref('en', 'watch')).toBe('/en/watch/')
     expect(guideHref('it', 'mods', 'the-dollar-object')).toBe('/it/mods/the-dollar-object/')
-    expect(guideHref('en', 'pet', 'states')).toBe('/en/mods/pet/states/')
+    expect(guideHref('en', 'mastermind', 'the-hub')).toBe('/en/mods/mastermind/the-hub/')
   })
 })
 
@@ -56,7 +54,7 @@ describe('guidesFor', () => {
     ref('en/mods/c', 3),
     ref('en/mods/a', 1),
     ref('es/mods/a', 1),
-    ref('en/pet/x', 1),
+    ref('en/mastermind/x', 1),
     ref('en/mods/b', 2),
     ref('en/mods/hidden', 4, true),
   ]
@@ -105,7 +103,9 @@ describe('missingTranslations', () => {
 describe('sourceLabel', () => {
   it('names the repository and the path', () => {
     expect(sourceLabel({ repo: 'pet', path: 'hooks/xp.ts' })).toBe('narsil-pet/hooks/xp.ts')
-    expect(sourceLabel({ repo: 'check', path: 'hooks/git.ts' })).toBe('narsil-check/hooks/git.ts')
+    expect(sourceLabel({ repo: 'mastermind', path: 'hub/server.mjs' })).toBe(
+      'narsil-mastermind/hub/server.mjs',
+    )
     expect(sourceLabel({ repo: 'android', path: 'README.md' })).toBe('narsil-android/README.md')
     expect(sourceLabel({ repo: 'watch', path: 'README.md' })).toBe('narsil-watch/README.md')
   })
@@ -116,8 +116,8 @@ describe('sourceUrl', () => {
     expect(sourceUrl({ repo: 'pet', path: 'hooks/register.tsx' })).toBe(
       'https://github.com/davshn/narsil-pet/blob/main/hooks/register.tsx',
     )
-    expect(sourceUrl({ repo: 'check', path: 'hooks/osv.ts' })).toBe(
-      'https://github.com/davshn/narsil-check/blob/main/hooks/osv.ts',
+    expect(sourceUrl({ repo: 'mastermind', path: 'hooks/xp.ts' })).toBe(
+      'https://github.com/davshn/narsil-mastermind/blob/main/hooks/xp.ts',
     )
     expect(sourceUrl({ repo: 'watch', path: 'app/build.gradle.kts' })).toBe(
       'https://github.com/davshn/narsil-watch/blob/main/app/build.gradle.kts',
@@ -152,7 +152,7 @@ describe('sourceLicenses', () => {
       sourceLicenses(
         [
           { repo: 'android', path: 'README.md' },
-          { repo: 'check', path: 'hooks/osv.ts' },
+          { repo: 'watch', path: 'README.md' },
         ],
         'es',
       ),

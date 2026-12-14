@@ -1,14 +1,12 @@
-export const OG_IMAGE_KEYS = ['home', 'mods', 'pet', 'check', 'bot', 'tools'] as const
+export const OG_IMAGE_KEYS = ['home', 'mods', 'mastermind', 'tools'] as const
 
 export type OgImageKey = (typeof OG_IMAGE_KEYS)[number]
 
 const SECTIONS: ReadonlyArray<{ prefix: string[]; key: OgImageKey }> = [
-  { prefix: ['mods', 'pet'], key: 'pet' },
-  { prefix: ['mods', 'check'], key: 'check' },
+  { prefix: ['mods', 'mastermind'], key: 'mastermind' },
   { prefix: ['mods'], key: 'mods' },
-  { prefix: ['bot'], key: 'bot' },
-  { prefix: ['android'], key: 'pet' },
-  { prefix: ['watch'], key: 'pet' },
+  { prefix: ['android'], key: 'home' },
+  { prefix: ['watch'], key: 'home' },
   { prefix: ['tools'], key: 'tools' },
 ]
 

@@ -7,28 +7,13 @@ import { describe, expect, it } from 'vitest'
 import { locales, pathKeys, type PathKey } from '@i18n/index'
 import { useTranslations } from '@i18n/utils'
 
-import {
-  BOT_PART_GUIDES,
-  botPartGuides,
-  botParts,
-  groupStages,
-  PATH_STAGE_STARTS,
-  pickGuides,
-} from '../path-stages'
+import { groupStages, PATH_STAGE_STARTS } from '../path-stages'
 
-const guide = (
-  slug: string,
-  number = 0,
-): { slug: string; number: number; title: string; href: string } => ({
-  slug,
-  number,
-  title: slug,
-  href: `/en/bot/${slug}/`,
-})
+const guide = (slug: string): { slug: string } => ({ slug })
 
 const slugsOf = (group: ReadonlyArray<{ slug: string }>): string[] => group.map((item) => item.slug)
 
-const ordered = ['a', 'b', 'c', 'd', 'e'].map((slug, index) => guide(slug, index + 1))
+const ordered = ['a', 'b', 'c', 'd', 'e'].map((slug) => guide(slug))
 
 describe('groupStages', () => {
   it('splits an ordered list into contiguous stages at each start', () => {
@@ -45,43 +30,6 @@ describe('groupStages', () => {
 
   it('returns no stages for no starts', () => {
     expect(groupStages(ordered, [])).toEqual([])
-  })
-})
-
-describe('botPartGuides', () => {
-  it('gives every bot part the guides that build it, in path order', () => {
-    const bot = [
-      'the-bot',
-      'xiaozhi-belly',
-      'own-server',
-      'claude-brain',
-      'narsil-voice',
-      'ntfy-alerts',
-      'github-prs',
-      'belly-ui',
-      'uart-protocol',
-      'holographic-head',
-      'secrets-privacy',
-    ].map((slug, index) => guide(slug, index + 1))
-    const parts = botPartGuides(bot)
-
-    expect(Object.keys(parts)).toEqual([...botParts])
-    expect(parts.belly.map((item) => item.number)).toEqual([2, 8, 9, 11])
-    expect(parts.server.map((item) => item.number)).toEqual([3, 5])
-    expect(parts.claude).toEqual([
-      { number: 4, title: 'claude-brain', href: '/en/bot/claude-brain/' },
-    ])
-    expect(parts.head.map((item) => item.number)).toEqual([10])
-    expect(parts.feeds.map((item) => item.number)).toEqual([6, 7])
-  })
-})
-
-describe('pickGuides', () => {
-  it('keeps the guides with the given slugs in path order, without the slug', () => {
-    expect(pickGuides(ordered, ['d', 'b'])).toEqual([
-      { number: 2, title: 'b', href: '/en/bot/b/' },
-      { number: 4, title: 'd', href: '/en/bot/d/' },
-    ])
   })
 })
 
@@ -115,15 +63,6 @@ describe('path stages against the guides', () => {
       expect(groups.flat().map((item) => item.slug)).toEqual(slugs)
     },
   )
-
-  it('point every bot part at existing bot guides', () => {
-    const slugs = orderedSlugs('en', 'bot')
-
-    for (const part of botParts) {
-      expect(BOT_PART_GUIDES[part].length).toBeGreaterThan(0)
-      expect(BOT_PART_GUIDES[part].every((slug) => slugs.includes(slug))).toBe(true)
-    }
-  })
 
   it.each(locales)('have one stage text per stage in %s', (locale) => {
     const t = useTranslations(locale)

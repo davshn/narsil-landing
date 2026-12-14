@@ -4,15 +4,13 @@ import { OG_IMAGE_KEYS, ogImageKeyFor, ogImagePath } from '../og-image'
 
 describe('ogImageKeyFor', () => {
   it('picks the image of the path a page belongs to, in any locale', () => {
-    expect(ogImageKeyFor('/en/mods/pet/states/')).toBe('pet')
-    expect(ogImageKeyFor('/pt/mods/pet/')).toBe('pet')
-    expect(ogImageKeyFor('/es/mods/check/side-panel/')).toBe('check')
-    expect(ogImageKeyFor('/fr/android/sidebar/')).toBe('pet')
-    expect(ogImageKeyFor('/pt/watch/tile/')).toBe('pet')
+    expect(ogImageKeyFor('/en/mods/mastermind/the-hub/')).toBe('mastermind')
+    expect(ogImageKeyFor('/pt/mods/mastermind/')).toBe('mastermind')
+    expect(ogImageKeyFor('/fr/android/sidebar/')).toBe('home')
+    expect(ogImageKeyFor('/pt/watch/tile/')).toBe('home')
     expect(ogImageKeyFor('/it/mods/what-is-a-mod/')).toBe('mods')
     expect(ogImageKeyFor('/fr/mods/')).toBe('mods')
-    expect(ogImageKeyFor('/en/bot/claude-brain/')).toBe('bot')
-    expect(ogImageKeyFor('/en/tools/semver/')).toBe('tools')
+    expect(ogImageKeyFor('/en/tools/xp/')).toBe('tools')
   })
 
   it('falls back to the general image for the home, support and anything else', () => {
@@ -25,7 +23,7 @@ describe('ogImageKeyFor', () => {
 
 describe('ogImagePath', () => {
   it('serves each image from /og/ as a PNG', () => {
-    expect(OG_IMAGE_KEYS).toEqual(['home', 'mods', 'pet', 'check', 'bot', 'tools'])
-    expect(ogImagePath('/en/bot/')).toBe('/og/bot.png')
+    expect(OG_IMAGE_KEYS).toEqual(['home', 'mods', 'mastermind', 'tools'])
+    expect(ogImagePath('/en/mods/mastermind/')).toBe('/og/mastermind.png')
   })
 })

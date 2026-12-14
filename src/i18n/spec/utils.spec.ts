@@ -66,15 +66,14 @@ describe('useTranslations', () => {
   })
 
   it.each(locales)(
-    'describes the bot as Narsil with a body, not a bare ESP32-S3 bot, in %s',
+    'leads with Narsil Mastermind and sends the desk bot to anduril.davshn.tech in %s',
     (locale) => {
       const {
-        home: { routes },
+        home: { routes, anduril },
       } = useTranslations(locale)
-      expect(routes[2].description).toContain('ESP32-P4')
-      expect(routes[2].description).toContain('ESP32-S3')
-      expect(routes[2].description).toContain('Xiaozhi')
-      expect(routes[2].description).toContain('Claude')
+      expect(routes[0].title).toBe('Narsil Mastermind')
+      expect(anduril.text).toContain('anduril.davshn.tech')
+      expect(anduril.text).not.toContain('https://')
     },
   )
 

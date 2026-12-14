@@ -7,18 +7,18 @@ import PathCards from './PathCards.astro'
 
 const paths = [
   {
-    title: 'Your own status pet',
-    description: 'States above the prompt.',
+    title: 'Narsil Mastermind',
+    description: 'A voice assistant for Claude Code.',
     pose: 'hola',
-    href: '/en/mods/pet/',
+    href: '/en/mods/mastermind/',
     meta: '17 guides',
-    repo: { href: 'https://github.com/example/pet', label: 'See pet on GitHub' },
+    repo: { href: 'https://github.com/example/mastermind', label: 'See mastermind on GitHub' },
   },
   {
-    title: 'A Narsil desk bot',
-    description: 'A body for Narsil.',
+    title: 'Narsil Watch',
+    description: 'On your wrist.',
     pose: 'terminado',
-    href: '/en/bot/',
+    href: '/en/watch/',
   },
   {
     title: 'Narsil for Android',
@@ -45,7 +45,7 @@ describe('PathCards', () => {
     expect(host.querySelector('section')?.getAttribute('id')).toBe('routes')
     expect(
       cards.map((card) => card.querySelector('.path-card-link')?.getAttribute('href')),
-    ).toEqual(['/en/mods/pet/', '/en/bot/', '/en/android/'])
+    ).toEqual(['/en/mods/mastermind/', '/en/watch/', '/en/android/'])
     expect(
       cards.map((card) => card.querySelector('.path-card-index')?.textContent.trim() ?? null),
     ).toEqual(['2', '3', null])
@@ -77,29 +77,29 @@ describe('PathCards', () => {
 
   it('shows the description, a decorative pose, and the guide count only when there is one', async () => {
     const host = await render(PathCards, { props: { title: 'Paths', paths } })
-    const [pet, bot] = [...host.querySelectorAll('.path-card')]
+    const [mastermind, watch] = [...host.querySelectorAll('.path-card')]
 
-    expect(pet.querySelector('.path-card-description')?.textContent).toBe(
-      'States above the prompt.',
+    expect(mastermind.querySelector('.path-card-description')?.textContent).toBe(
+      'A voice assistant for Claude Code.',
     )
-    expect(pet.querySelector('.path-card-pose img')?.getAttribute('alt')).toBe('')
-    expect(pet.querySelector('.path-card-pose img')?.getAttribute('src')).toBe(
+    expect(mastermind.querySelector('.path-card-pose img')?.getAttribute('alt')).toBe('')
+    expect(mastermind.querySelector('.path-card-pose img')?.getAttribute('src')).toBe(
       '/narsil/hola-claro.webp',
     )
-    expect(pet.querySelector('.path-card-meta')?.textContent).toBe('17 guides')
-    expect(bot.querySelector('.path-card-meta')).toBeNull()
+    expect(mastermind.querySelector('.path-card-meta')?.textContent).toBe('17 guides')
+    expect(watch.querySelector('.path-card-meta')).toBeNull()
   })
 
   it('links the repository in a new tab only on cards that have one', async () => {
     const host = await render(PathCards, { props: { title: 'Paths', paths } })
-    const [pet, bot, android] = [...host.querySelectorAll('.path-card')]
-    const repo = pet.querySelector('.path-card-repo')
+    const [mastermind, watch, android] = [...host.querySelectorAll('.path-card')]
+    const repo = mastermind.querySelector('.path-card-repo')
 
-    expect(repo?.getAttribute('href')).toBe('https://github.com/example/pet')
+    expect(repo?.getAttribute('href')).toBe('https://github.com/example/mastermind')
     expect(repo?.getAttribute('target')).toBe('_blank')
     expect(repo?.getAttribute('rel')).toBe('noopener')
-    expect(repo?.textContent.trim()).toBe('See pet on GitHub')
-    expect(bot.querySelector('.path-card-repo')).toBeNull()
+    expect(repo?.textContent.trim()).toBe('See mastermind on GitHub')
+    expect(watch.querySelector('.path-card-repo')).toBeNull()
     expect(android.querySelector('.path-card-repo')).toBeNull()
   })
 

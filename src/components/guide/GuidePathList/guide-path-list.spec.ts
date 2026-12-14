@@ -7,12 +7,12 @@ import GuidePathList from './GuidePathList.astro'
 
 const props = {
   pathTitle: 'Your own status pet',
-  pathHref: '/en/mods/pet/',
+  pathHref: '/en/mods/mastermind/',
   progressLabel: 'Guide 2 of 3',
   guides: [
-    { title: 'States', href: '/en/mods/pet/states/', isCurrent: false },
-    { title: 'Drawing', href: '/en/mods/pet/drawing/', isCurrent: true },
-    { title: 'Window', href: '/en/mods/pet/window/', isCurrent: false },
+    { title: 'States', href: '/en/mods/mastermind/states/', isCurrent: false },
+    { title: 'Drawing', href: '/en/mods/mastermind/drawing/', isCurrent: true },
+    { title: 'Window', href: '/en/mods/mastermind/window/', isCurrent: false },
   ],
 }
 
@@ -22,9 +22,9 @@ describe('GuidePathList', () => {
     const links = [...host.querySelectorAll('.guide-path-link')]
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '/en/mods/pet/states/',
-      '/en/mods/pet/drawing/',
-      '/en/mods/pet/window/',
+      '/en/mods/mastermind/states/',
+      '/en/mods/mastermind/drawing/',
+      '/en/mods/mastermind/window/',
     ])
     expect(
       links.map((link) => link.querySelector('.guide-path-number')?.textContent.trim()),
@@ -44,7 +44,9 @@ describe('GuidePathList', () => {
   it('links the path title and fills the progress bar to the current step', async () => {
     const host = await render(GuidePathList, { props })
 
-    expect(host.querySelector('.guide-path-title')?.getAttribute('href')).toBe('/en/mods/pet/')
+    expect(host.querySelector('.guide-path-title')?.getAttribute('href')).toBe(
+      '/en/mods/mastermind/',
+    )
     expect(host.querySelector('.guide-path-progress')?.textContent).toContain('Guide 2 of 3')
     expect(host.querySelector('.guide-path-fill')?.getAttribute('style')).toBe('width: 67%')
     expect(host.querySelector('.guide-path-track')?.getAttribute('aria-hidden')).toBe('true')

@@ -20,6 +20,21 @@
       "source": "/:locale(en|es|it|fr|pt)/mods/claude/:rest*",
       "destination": "/:locale/android/",
       "permanent": true
+    },
+    {
+      "source": "/:locale(en|es|it|fr|pt)/mods/:mod(pet|check)/:rest*",
+      "destination": "/:locale/mods/mastermind/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(en|es|it|fr|pt)/bot/:rest*",
+      "destination": "/:locale/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(en|es|it|fr|pt)/tools/:tool(semver|priority|context|bot-config)/:rest*",
+      "destination": "/:locale/tools/",
+      "permanent": true
     }
   ],
   "headers": [

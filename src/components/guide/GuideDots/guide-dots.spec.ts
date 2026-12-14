@@ -6,8 +6,8 @@ import { render } from '../../../test-render'
 import GuideDots from './GuideDots.astro'
 
 const guides = [
-  { number: 3, title: 'Xiaozhi in the belly', href: '/en/bot/xiaozhi-belly/' },
-  { number: 9, title: 'The belly screen', href: '/en/bot/belly-ui/' },
+  { number: 3, title: 'The hub', href: '/en/mods/mastermind/the-hub/' },
+  { number: 9, title: 'Dictation', href: '/en/mods/mastermind/dictation/' },
 ]
 
 describe('GuideDots', () => {
@@ -19,14 +19,14 @@ describe('GuideDots', () => {
 
     expect(links.map((link) => link.textContent.trim())).toEqual(['3', '9'])
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '/en/bot/xiaozhi-belly/',
-      '/en/bot/belly-ui/',
+      '/en/mods/mastermind/the-hub/',
+      '/en/mods/mastermind/dictation/',
     ])
     expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
-      'Guide 3: Xiaozhi in the belly',
-      'Guide 9: The belly screen',
+      'Guide 3: The hub',
+      'Guide 9: Dictation',
     ])
-    expect(links[1].getAttribute('title')).toBe('The belly screen')
+    expect(links[1].getAttribute('title')).toBe('Dictation')
   })
 
   it('renders an empty list when there are no guides', async () => {

@@ -6,9 +6,14 @@ import { render } from '../../../test-render'
 import GuideCurriculum from './GuideCurriculum.astro'
 
 const items = [
-  { title: 'States', description: 'Five states.', href: '/en/mods/pet/states/', meta: '13 min' },
-  { title: 'Drawing', description: 'One pose per state.', href: '/en/mods/pet/drawing/' },
-  { title: 'Window', description: 'Always on top.', href: '/en/mods/pet/window/', meta: '' },
+  {
+    title: 'States',
+    description: 'Five states.',
+    href: '/en/mods/mastermind/states/',
+    meta: '13 min',
+  },
+  { title: 'Drawing', description: 'One pose per state.', href: '/en/mods/mastermind/drawing/' },
+  { title: 'Window', description: 'Always on top.', href: '/en/mods/mastermind/window/', meta: '' },
 ]
 
 describe('GuideCurriculum', () => {
@@ -19,9 +24,9 @@ describe('GuideCurriculum', () => {
 
     expect(list).not.toBeNull()
     expect(entries.map((entry) => entry.querySelector('a')?.getAttribute('href'))).toEqual([
-      '/en/mods/pet/states/',
-      '/en/mods/pet/drawing/',
-      '/en/mods/pet/window/',
+      '/en/mods/mastermind/states/',
+      '/en/mods/mastermind/drawing/',
+      '/en/mods/mastermind/window/',
     ])
     expect(
       entries.map((entry) => entry.querySelector('.curriculum-number')?.textContent.trim()),

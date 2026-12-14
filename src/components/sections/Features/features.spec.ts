@@ -30,12 +30,14 @@ describe('Features', () => {
 
   it('links the title of a feature that has an href and leaves the others as text', async () => {
     const host = await render(Features, {
-      props: { features: [{ title: 'Pet', href: '/en/mods/pet/' }, { title: 'Bot' }] },
+      props: {
+        features: [{ title: 'Mastermind', href: '/en/mods/mastermind/' }, { title: 'Watch' }],
+      },
     })
     const [linked, plain] = [...host.querySelectorAll('.features-item-title')]
 
-    expect(linked.querySelector('a')?.getAttribute('href')).toBe('/en/mods/pet/')
-    expect(linked.textContent).toBe('Pet')
+    expect(linked.querySelector('a')?.getAttribute('href')).toBe('/en/mods/mastermind/')
+    expect(linked.textContent).toBe('Mastermind')
     expect(plain.querySelector('a')).toBeNull()
   })
 

@@ -15,39 +15,27 @@ interface Card {
 const CARDS: Record<OgImageKey, Card> = {
   home: {
     eyebrow: 'Free guides in five languages',
-    title: 'Build Claude Code mods like Narsil',
-    text: 'A status pet, a review panel and a desk bot, step by step: what each feature does, how it works and how it was asked of the AI.',
-    art: 'hola-oscuro.png',
+    title: 'Build Narsil Mastermind with Claude',
+    text: 'A voice assistant for Claude Code, step by step: what each part does, how it works and how it was asked of the AI.',
+    art: 'etapa2/hola-oscuro.webp',
   },
   mods: {
     eyebrow: 'Mod fundamentals',
     title: 'What a Claude Code mod is made of',
-    text: 'The $ object, installing and testing a mod, where it runs, and what the GPL v3 means for your code.',
-    art: 'base-oscuro.png',
+    text: 'The $ object, installing and testing a mod, where it runs, and what the MIT license asks when you reuse code.',
+    art: 'etapa1/terminado-oscuro.webp',
   },
-  pet: {
-    eyebrow: 'Path 1',
-    title: 'Your own status pet',
-    text: 'Build a mod like Narsil, feature by feature: states, art, experience, every conversation and the phone.',
-    art: 'etapa2/necesita-oscuro.webp',
-  },
-  check: {
-    eyebrow: 'Path 2',
-    title: 'Your own review panel',
-    text: 'Build a mod like Narsil Check: CI steps, dependency updates by risk, OSV vulnerabilities and tools for Claude.',
-    art: 'etapa3/terminado-oscuro.webp',
-  },
-  bot: {
-    eyebrow: 'Path 3',
-    title: 'A Narsil desk bot',
-    text: 'An ESP32-P4 touch screen in the belly, a holographic ESP32-S3 head, and a voice through Xiaozhi and Claude.',
-    art: 'etapa5/trabajando-oscuro.webp',
+  mastermind: {
+    eyebrow: 'Learning path',
+    title: 'Narsil Mastermind',
+    text: 'A local hub, a window with a live map of Claude’s work, projects, an orchestrator, and approvals by voice.',
+    art: 'etapa2/trabajando-oscuro.webp',
   },
   tools: {
     eyebrow: 'Interactive tools',
-    title: 'Try the rules of the mods',
-    text: 'Semver, XP, priority, context, prompt cache and the bot server file, right in your browser.',
-    art: 'etapa4/trabajando-oscuro.webp',
+    title: 'Try the rules of Narsil Mastermind',
+    text: 'Narsil’s experience and levels, and the prompt cache clock, right in your browser.',
+    art: 'etapa1/necesita-oscuro.webp',
   },
 }
 
@@ -101,7 +89,7 @@ async function render(browser: Browser, key: OgImageKey, artDir: string): Promis
 async function main(): Promise<void> {
   const artDir = process.argv.at(2)
   if (artDir === undefined) {
-    throw new Error('Usage: node scripts/og-images.ts <narsil-pet>/assets/raw')
+    throw new Error('Usage: node scripts/og-images.ts <narsil-mastermind>/assets/narsil')
   }
   const browser = await chromium.launch()
   try {

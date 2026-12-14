@@ -19,7 +19,7 @@ test.describe('Structured data and Open Graph', () => {
   test('a guide is a TechArticle with a breadcrumb, an article type and its language tag', async ({
     page,
   }) => {
-    await page.goto('/pt/mods/pet/states/')
+    await page.goto('/pt/mods/mastermind/the-hub/')
     const nodes = await jsonLdOf(page)
     expect(typesOf(nodes)).toEqual(['TechArticle', 'BreadcrumbList'])
     const [article, breadcrumb] = nodes
@@ -28,8 +28,8 @@ test.describe('Structured data and Open Graph', () => {
     const items = breadcrumb?.itemListElement as Array<{ item: string }>
     expect(items.map((entry) => new URL(entry.item).pathname)).toEqual([
       '/pt/',
-      '/pt/mods/pet/',
-      '/pt/mods/pet/states/',
+      '/pt/mods/mastermind/',
+      '/pt/mods/mastermind/the-hub/',
     ])
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
     await expect(page.locator('meta[property="article:modified_time"]')).toHaveAttribute(
@@ -39,7 +39,7 @@ test.describe('Structured data and Open Graph', () => {
   })
 
   test('a path index is a WebPage with a breadcrumb', async ({ page }) => {
-    await page.goto('/es/bot/')
+    await page.goto('/es/mods/mastermind/')
     const nodes = await jsonLdOf(page)
     expect(typesOf(nodes)).toEqual(['WebPage', 'BreadcrumbList'])
     expect(nodes[0]).toMatchObject({ inLanguage: 'es' })
@@ -47,7 +47,7 @@ test.describe('Structured data and Open Graph', () => {
   })
 
   test('a tool is a free WebApplication with a breadcrumb', async ({ page }) => {
-    await page.goto('/fr/tools/semver/')
+    await page.goto('/fr/tools/xp/')
     const nodes = await jsonLdOf(page)
     expect(typesOf(nodes)).toEqual(['WebApplication', 'BreadcrumbList'])
     expect(nodes[0]).toMatchObject({ inLanguage: 'fr', isAccessibleForFree: true })
@@ -55,7 +55,7 @@ test.describe('Structured data and Open Graph', () => {
     expect(items.map((entry) => new URL(entry.item).pathname)).toEqual([
       '/fr/',
       '/fr/tools/',
-      '/fr/tools/semver/',
+      '/fr/tools/xp/',
     ])
   })
 })
