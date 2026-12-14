@@ -13,15 +13,15 @@ Objective: rebuild the site around Narsil Mastermind, remove narsil-pet, narsil-
 
 ## Tasks
 
-| ID  | Specs      | Route                                      | Status                     | Commit |
-| --- | ---------- | ------------------------------------------ | -------------------------- | ------ |
-| T1  | S5         | inline                                     | done                       | branch |
-| T2  | S4, S6     | inline (route, i18n, home, tools)          | done (en)                  | branch |
-| T3  | S4         | delegated (4 parallel writers, English)    | done, cleanup pass running | branch |
-| T4  | S6         | delegated (1 writer, fundamentals English) | done                       | branch |
-| T5  | S4, S6, S3 | delegated (4 parallel writers, locales)    | pending                    |        |
-| T6  | S3         | inline (Android and Watch links)           | done (en)                  | branch |
-| T7  | S1-S6      | inline (docs, tests, checks)               | pending                    |        |
+| ID  | Specs      | Route                                      | Status | Commit           |
+| --- | ---------- | ------------------------------------------ | ------ | ---------------- |
+| T1  | S5         | inline                                     | done   | 5d2b4d2          |
+| T2  | S4, S6     | inline (route, i18n, home, tools)          | done   | 5d2b4d2          |
+| T3  | S4         | delegated (4 parallel writers, English)    | done   | 734692a          |
+| T4  | S6         | delegated (1 writer, fundamentals English) | done   | 9ae42c5          |
+| T5  | S4, S6, S3 | delegated (4 parallel writers, locales)    | done   | 734692a, 9ae42c5 |
+| T6  | S3         | inline (Android and Watch links)           | done   | 9ae42c5          |
+| T7  | S1-S6      | inline (docs, tests, checks)               | done   | 5d2b4d2, 6a49e1d |
 
 ## Log
 
@@ -29,3 +29,4 @@ Objective: rebuild the site around Narsil Mastermind, remove narsil-pet, narsil-
 - L2 (2026-12-14): verified that narsil-android and narsil-watch read the state narsil-pet publishes on ntfy.sh; Mastermind publishes nothing there. Owner: "dejalas estas aun funcionan", then "Siguen con narsil-pet".
 - L3: Writer route evidence: T3 and T5 are independent units with disjoint files (one guide group or one locale each), several minutes of work each, launched together.
 - L4: English writers returned 17 Mastermind guides (181-234 lines) and the reworded fundamentals. The new guides named the retired mods about 65 times as provenance; per S1 a cleanup pass removes narrative mentions and keeps verbatim recorded quotes, commit titles and quoted code. Kept on purpose: narsil-pet as the data source of the Android and Watch guides (S3), and as the source of the Narsil art and the XP and cache tool logic (license rows).
+- L5: translators returned es, it, fr and pt. Fixed after review: 17 descriptions over 200 characters, the mind-map position sentence (top of the window centre, per the README), stale spec fixtures, and an example URL with user:password that secretlint flagged (now user@ only). Checks on the final tree: typecheck, lint, format, test:cov 742 tests (97.68 / 89.52 / 98.35 / 98.99), build 216 pages, e2e chromium 188 passed after one assertion fix. Native review not run.
