@@ -71,18 +71,18 @@ describe('buildWebApplication', () => {
   it('describes a free tool that runs in any browser', () => {
     expect(
       buildWebApplication({
-        name: 'Semver classifier',
+        name: 'XP calculator',
         description: 'Sort an upgrade by how far apart the versions are.',
-        url: 'https://example.com/en/tools/semver/',
+        url: 'https://example.com/en/tools/xp/',
         inLanguage: 'en',
         isPartOf: site,
       }),
     ).toEqual({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Semver classifier',
+      name: 'XP calculator',
       description: 'Sort an upgrade by how far apart the versions are.',
-      url: 'https://example.com/en/tools/semver/',
+      url: 'https://example.com/en/tools/xp/',
       inLanguage: 'en',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',

@@ -10,17 +10,17 @@ import type { Element } from 'happy-dom'
 const stages = [
   {
     title: 'Panel and map',
-    text: 'The side panel and a live map.',
+    text: 'What it is and how its pieces talk.',
     guides: [
-      { number: 1, title: 'The side panel', href: '/en/mods/check/side-panel/' },
-      { number: 2, title: 'The work map', href: '/en/mods/check/work-map/' },
+      { number: 1, title: 'The pieces', href: '/en/mods/mastermind/what-it-is/' },
+      { number: 2, title: 'The hub', href: '/en/mods/mastermind/the-hub/' },
     ],
   },
   { title: 'Empty', text: 'No guides yet.', guides: [] },
   {
     title: 'Go further',
-    text: 'Kotlin, Gradle, and AGP.',
-    guides: [{ number: 3, title: 'Kotlin', href: '/en/mods/check/kotlin-gradle-agp/' }],
+    text: 'The window and its panels.',
+    guides: [{ number: 3, title: 'The window', href: '/en/mods/mastermind/the-window/' }],
   },
 ]
 
@@ -47,10 +47,12 @@ describe('PathStages', () => {
       'Go further',
     ])
     expect(items[0].querySelector('.stage-text')?.textContent).toBe(
-      'The side panel and a live map.',
+      'What it is and how its pieces talk.',
     )
     expect(items.map(dotNumbers)).toEqual([['1', '2'], ['3']])
-    expect(items[1].querySelector('.guide-dot')?.getAttribute('aria-label')).toBe('Guide 3: Kotlin')
+    expect(items[1].querySelector('.guide-dot')?.getAttribute('aria-label')).toBe(
+      'Guide 3: The window',
+    )
     expect(items[0].querySelector('.stage-marker')?.getAttribute('aria-hidden')).toBe('true')
   })
 
