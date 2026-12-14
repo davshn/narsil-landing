@@ -34,9 +34,7 @@ export function parseGuideId(id: string): GuideLocation | undefined {
 
 const ROUTE_PATHS: Record<GuideRoute, string> = {
   mods: 'mods',
-  pet: 'mods/pet',
-  check: 'mods/check',
-  bot: 'bot',
+  mastermind: 'mods/mastermind',
   android: 'android',
   watch: 'watch',
 }
@@ -84,7 +82,7 @@ export function missingTranslations(
 
 const REPOSITORY_NAMES: Record<GuideSource['repo'], string> = {
   pet: 'narsil-pet',
-  check: 'narsil-check',
+  mastermind: 'narsil-mastermind',
   android: 'narsil-android',
   watch: 'narsil-watch',
 }

@@ -293,7 +293,7 @@ val body = if (message.startsWith(Seal.PREFIX)) {
 
 ### Seal.kt : ouvrir le sceau avec la même clé
 
-`/narsil movil clave` fait sceller au mod tout ce qu’il envoie. [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) explique le schéma du côté du mod ; voici la moitié de la montre. `Seal.kt` n’implémente que `unseal`, puisque la montre ne scelle jamais rien.
+`/narsil movil clave` fait sceller au mod tout ce qu’il envoie. [Le README de narsil-pet](https://github.com/davshn/narsil-pet) explique le schéma du côté du mod ; voici la moitié de la montre. `Seal.kt` n’implémente que `unseal`, puisque la montre ne scelle jamais rien.
 
 Le commentaire en tête du fichier énonce le format, d’après `data/Seal.kt` dans narsil-watch (GPL v3) :
 
@@ -534,7 +534,7 @@ N’utilisez votre propre sujet que dans votre propre terminal, jamais dans un t
 ## Pour aller plus loin
 
 - Lisez `data/` dans [narsil-watch](https://github.com/davshn/narsil-watch) sur GitHub.
-- Le côté du mod pour le sujet, le décompte quotidien et le sceau : [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/).
+- Le côté du mod pour le sujet, le décompte quotidien et le sceau : [le README de narsil-pet](https://github.com/davshn/narsil-pet).
 - Faites rejeter au parseur les messages en clair quand une clé est définie, pour qu’un état falsifié soit ignoré. Réfléchissez à ce qui se passe alors juste après `/narsil movil clave off`.
 - Retour à [Ce qu’est Narsil Watch](/fr/watch/what-it-is/) pour la vue d’ensemble.
 - Ensuite : [La tuile](/fr/watch/tile/), les deux anneaux et Narsil au centre.

@@ -109,7 +109,7 @@ Le contexte et le cache partagent une même coloration, celle de `levelColor` da
 
 Le point de départ est le dernier événement de Claude, et non le dernier événement de la conversation parce que, comme le dit le commentaire, ouvrir la page crée des événements à elle, et le compte à rebours recommencerait chaque fois que vous regardez.
 
-La durée d’un cache, c’est au mod de la connaître : `cacheMinutesOf` prend `cacheMinutes` dans le dernier état du mod ([L’horloge du cache](/fr/mods/pet/cache-clock/) explique comment le mod décide). Sans état, elle suppose 60 minutes, « an hour on a plan » (une heure sur un forfait), dans les mots du code. Lisez donc `🧊 38 min` comme « environ 38 minutes » : le cache part en réalité de la requête, pas de la réponse, et sans le mod un cache de 5 minutes s’affiche comme 60.
+La durée d’un cache, c’est au mod de la connaître : `cacheMinutesOf` prend `cacheMinutes` dans le dernier état du mod ([le README de narsil-pet](https://github.com/davshn/narsil-pet) explique comment le mod décide). Sans état, elle suppose 60 minutes, « an hour on a plan » (une heure sur un forfait), dans les mots du code. Lisez donc `🧊 38 min` comme « environ 38 minutes » : le cache part en réalité de la requête, pas de la réponse, et sans le mod un cache de 5 minutes s’affiche comme 60.
 
 ### L’image de Narsil : la pose vient de la page, l’étape du mod
 
@@ -342,6 +342,6 @@ Ouvrez une conversation : en une seconde, la Narsil de la bande devrait montrer 
 
 - Le [guide 4](/fr/android/sidebar/) présente le bloc du menu latéral, où un toucher sur Narsil ouvre les réglages.
 - Le [guide 6](/fr/android/alerts-service/) explique `NtfyStream`, la classe qui suit ici `-estado`, et votre sujet pour les alertes.
-- Dans Claude Code, Narsil affiche les mêmes états avec ses propres règles : voir [L’horloge du cache](/fr/mods/pet/cache-clock/) et [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) pour les champs de `-estado`.
+- Dans Claude Code, Narsil affiche les mêmes états avec ses propres règles : voir [le README de narsil-pet](https://github.com/davshn/narsil-pet) pour le cache et les champs de `-estado`.
 - Le même état arrive aussi sur une montre : [Narsil Watch](/fr/watch/what-it-is/).
 - Le code source est sur [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

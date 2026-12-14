@@ -8,9 +8,9 @@ describe('buildTechArticle', () => {
   it('describes a guide with its date, language, author and publisher', () => {
     expect(
       buildTechArticle({
-        headline: 'States',
+        headline: 'The hub',
         description: 'How Narsil shows the state of a conversation.',
-        url: 'https://example.com/pt/mods/pet/states/',
+        url: 'https://example.com/pt/mods/mastermind/the-hub/',
         inLanguage: 'pt-BR',
         dateModified: new Date('2026-11-17T00:00:00Z'),
         author: { name: 'Hernán David Figueroa', url: 'https://davshn.tech/en' },
@@ -19,10 +19,10 @@ describe('buildTechArticle', () => {
     ).toEqual({
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      headline: 'States',
+      headline: 'The hub',
       description: 'How Narsil shows the state of a conversation.',
-      url: 'https://example.com/pt/mods/pet/states/',
-      mainEntityOfPage: 'https://example.com/pt/mods/pet/states/',
+      url: 'https://example.com/pt/mods/mastermind/the-hub/',
+      mainEntityOfPage: 'https://example.com/pt/mods/mastermind/the-hub/',
       inLanguage: 'pt-BR',
       dateModified: '2026-11-17',
       author: { '@type': 'Person', name: 'Hernán David Figueroa', url: 'https://davshn.tech/en' },
@@ -37,8 +37,8 @@ describe('buildBreadcrumbList', () => {
     expect(
       buildBreadcrumbList([
         { name: 'Narsil Workshop', url: 'https://example.com/en/' },
-        { name: 'Status pet', url: 'https://example.com/en/mods/pet/' },
-        { name: 'States', url: 'https://example.com/en/mods/pet/states/' },
+        { name: 'Narsil Mastermind', url: 'https://example.com/en/mods/mastermind/' },
+        { name: 'The hub', url: 'https://example.com/en/mods/mastermind/the-hub/' },
       ]),
     ).toEqual({
       '@context': 'https://schema.org',
@@ -53,14 +53,14 @@ describe('buildBreadcrumbList', () => {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Status pet',
-          item: 'https://example.com/en/mods/pet/',
+          name: 'Narsil Mastermind',
+          item: 'https://example.com/en/mods/mastermind/',
         },
         {
           '@type': 'ListItem',
           position: 3,
-          name: 'States',
-          item: 'https://example.com/en/mods/pet/states/',
+          name: 'The hub',
+          item: 'https://example.com/en/mods/mastermind/the-hub/',
         },
       ],
     })

@@ -14,28 +14,8 @@ const rawLocale = Astro.params.locale ?? ''
 const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale
 const t = useTranslations(locale)
 const tools = [
-  {
-    href: `/${locale}/tools/semver/`,
-    title: t.tools.semver.title,
-    text: t.tools.semver.description,
-  },
   { href: `/${locale}/tools/xp/`, title: t.tools.xp.title, text: t.tools.xp.description },
-  {
-    href: `/${locale}/tools/priority/`,
-    title: t.tools.priority.title,
-    text: t.tools.priority.description,
-  },
-  {
-    href: `/${locale}/tools/context/`,
-    title: t.tools.context.title,
-    text: t.tools.context.description,
-  },
   { href: `/${locale}/tools/cache/`, title: t.tools.cache.title, text: t.tools.cache.description },
-  {
-    href: `/${locale}/tools/bot-config/`,
-    title: t.tools.botConfig.title,
-    text: t.tools.botConfig.description,
-  },
 ]
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin

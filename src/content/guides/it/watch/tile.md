@@ -347,5 +347,5 @@ Sull'orologio: installa l'app, aggiungi il tile ed esegui `/narsil movil prueba`
 - Leggi `tile/NarsilTileService.kt` in [narsil-watch](https://github.com/davshn/narsil-watch).
 - L'anello potrebbe segnare il punto in cui il limite si azzera: lo stato porta `resetsAt` per ogni limite, e il tile non lo usa ancora.
 - Poiché il conteggio delle conversazioni che hanno bisogno di te viene da al massimo 8 sessioni, un computer con molte conversazioni fallite potrebbe spingere fuori dall'elenco una in attesa. L'ordinamento mette gli errori per primi, quindi ci vorrebbero nove o più conversazioni.
-- Come arriva lo stato all'orologio: [Leggere lo stato di Narsil](/it/watch/reading-the-state/). Il lato della mod: [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/).
+- Come arriva lo stato all'orologio: [Leggere lo stato di Narsil](/it/watch/reading-the-state/). Il lato della mod: [il README di narsil-pet](https://github.com/davshn/narsil-pet).
 - La prossima: [La complicazione](/it/watch/complication/), il limite di 5 ore su qualsiasi quadrante.

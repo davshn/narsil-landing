@@ -21,7 +21,7 @@ sources:
 
 ## Cosa fa
 
-Narsil per Android è un'app per il telefono che mette due cose nello stesso posto: la web app di Claude, `claude.ai`, e gli avvisi che la [mod di Narsil](/it/mods/pet/phone-and-watch/) invia al tuo telefono. La apri come qualsiasi app. Dentro vedi il vero `claude.ai`, con l'accesso fatto con il tuo account, così approvi i permessi, rispondi alle domande, carichi file e leggi le conversazioni intere come sempre. Sopra, Narsil aggiunge i suoi tocchi:
+Narsil per Android è un'app per il telefono che mette due cose nello stesso posto: la web app di Claude, `claude.ai`, e gli avvisi che la [mod di Narsil](https://github.com/davshn/narsil-pet) invia al tuo telefono. La apri come qualsiasi app. Dentro vedi il vero `claude.ai`, con l'accesso fatto con il tuo account, così approvi i permessi, rispondi alle domande, carichi file e leggi le conversazioni intere come sempre. Sopra, Narsil aggiunge i suoi tocchi:
 
 - **I colori di Narsil.** Claude veste la tavolozza del mare notturno di Narsil Skin, chiara dalle 6:00 alle 17:59 e scura nel resto della giornata, qualunque aspetto tu abbia scelto in Claude ([guida 5](/it/android/colors-and-mode/)).
 - **La banda.** Appena sopra la casella in cui scrivi, una striscia mostra la conversazione aperta: Narsil nella posa del suo stato, lo stato (`TRABAJANDO` (al lavoro), `TE NECESITA` (ha bisogno di te), `TERMINADA` (finita) o `EN REPOSO` (a riposo)), il contesto usato, il conto alla rovescia della cache e l'ultima cosa che ha detto Claude ([guida 3](/it/android/conversation-band/)).
@@ -70,7 +70,7 @@ L'app legge due topic su [ntfy.sh](https://ntfy.sh), entrambi creati dalla mod d
 - **Il tuo topic**, come `narsil-0000000000example0`, dove la mod pubblica un avviso quando una conversazione finisce, ha bisogno di te o fallisce.
 - **`<il tuo topic>-estado`** ("stato"), dove la mod pubblica uno stato silenzioso quando un turno finisce e con ogni domanda: il livello di Narsil, la sua immagine al suo stadio, quanto dura una cache e il conteggio di ntfy.sh dei messaggi del giorno.
 
-La mod li invia entrambi solo mentre scrivi a Claude tramite Remote Control, cioè dal telefono o dal web. Appena scrivi di nuovo dalla scrivania, si ferma. Si limita anche a 200 messaggi al giorno, sotto la quota gratuita di ntfy.sh. [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/) spiega per intero la parte della mod.
+La mod li invia entrambi solo mentre scrivi a Claude tramite Remote Control, cioè dal telefono o dal web. Appena scrivi di nuovo dalla scrivania, si ferma. Si limita anche a 200 messaggi al giorno, sotto la quota gratuita di ntfy.sh. [Il README di narsil-pet](https://github.com/davshn/narsil-pet) spiega per intero la parte della mod.
 
 Senza la mod, l'app funziona comunque come Claude con i colori di Narsil, e la banda mostra comunque lo stato, il contesto, la cache e l'ultimo evento di ogni conversazione, e il blocco i tuoi limiti: questi arrivano da `claude.ai` stesso. Quello che perdi è ciò che sa solo il tuo computer: gli avvisi, il livello di Narsil, il suo stadio nelle immagini (al suo posto c'è l'icona dell'app), il conteggio di ntfy.sh e la durata reale della cache (la banda presume 60 minuti).
 
@@ -286,5 +286,5 @@ Dovrebbe arrivare una notifica entro un secondo o due. Poi rimetti il tuo topic 
 - La [guida 2](/it/android/webview-host/) apre l'host della WebView: come vengono messi insieme gli script e come la pagina parla con l'app.
 - La [guida 6](/it/android/alerts-service/) segue un avviso da ntfy.sh fino all'area delle notifiche.
 - La [guida 7](/it/android/encryption-and-settings/) spiega la chiave, le impostazioni, e cosa può ancora vedere chi legge il tuo topic.
-- La parte della mod è in [Avvisi sul telefono e sull'orologio](/it/mods/pet/phone-and-watch/). Lo stesso stato `-estado` alimenta anche [Narsil Watch](/it/watch/what-it-is/).
+- La parte della mod è in [il README di narsil-pet](https://github.com/davshn/narsil-pet). Lo stesso stato `-estado` alimenta anche [Narsil Watch](/it/watch/what-it-is/).
 - Il codice sorgente è su [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

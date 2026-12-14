@@ -38,9 +38,9 @@ describe('guideSchema', () => {
     })
   })
 
-  it('accepts a guide without a Claude Code version, as the bot guides are', () => {
+  it('accepts a guide without a Claude Code version, as the app guides are', () => {
     const { verifiedWith: _verifiedWith, ...rest } = valid
-    const guide = guideSchema.parse({ ...rest, route: 'bot' })
+    const guide = guideSchema.parse({ ...rest, route: 'watch' })
     expect(guide.verifiedWith).toBeUndefined()
   })
 

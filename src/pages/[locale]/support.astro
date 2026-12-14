@@ -8,7 +8,7 @@ import { useTranslations } from '@i18n/utils'
 import SiteLayout from '@layouts/SiteLayout.astro'
 import { buildWebPage } from '@seo/json-ld'
 import { donationLink, resolveDonationUrl } from '@utils/donation'
-import { REPOSITORIES, type RepositoryKey } from '@utils/repositories'
+import { REPOSITORIES } from '@utils/repositories'
 
 export function getStaticPaths(): Array<{ params: { locale: Locale } }> {
   return locales.map((locale) => ({ params: { locale } }))
@@ -18,7 +18,7 @@ const rawLocale = Astro.params.locale ?? ''
 const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale
 const t = useTranslations(locale)
 const donation = donationLink(resolveDonationUrl(import.meta.env.PUBLIC_DONATION_URL))
-const repoKeys: RepositoryKey[] = ['pet', 'check', 'android', 'watch']
+const repoKeys = ['mastermind', 'android', 'watch'] as const
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin
 const jsonLd = buildWebPage({

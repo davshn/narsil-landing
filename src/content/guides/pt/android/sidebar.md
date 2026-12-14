@@ -318,6 +318,6 @@ Abra o menu lateral: em um segundo, ele deve mostrar `Narsil ⭐ Nivel 2` com `4
 
 - O [guia 5](/pt/android/colors-and-mode/) veste a página inteira com as cores da Narsil, e o bloco junto.
 - O [guia 7](/pt/android/encryption-and-settings/) explica o cadeado, a chave e as configurações que o bloco abre.
-- Do lado do mod, [Alertas no celular e no relógio](/pt/mods/pet/phone-and-watch/) descreve os campos do `-estado`, o limite diário de 200 e o `ntfyRow`.
+- Do lado do mod, [o README do narsil-pet](https://github.com/davshn/narsil-pet) descreve os campos do `-estado`, o limite diário de 200 e o `ntfyRow`.
 - O [Narsil Watch](/pt/watch/what-it-is/) lê o mesmo estado, inclusive os campos `limits` e `sessions` que o bloco deixa de lado.
 - O código-fonte está em [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

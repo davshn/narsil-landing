@@ -3,21 +3,19 @@ title: Installer, recharger, valider et tester
 description: Charger un mod depuis son dossier ou une marketplace locale, le recharger après une modification et le vérifier avec claude plugin validate, claude plugin test et tsc.
 route: mods
 order: 3
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: .claude-plugin/marketplace.json
-  - repo: pet
+  - repo: mastermind
     path: README.md
-  - repo: check
-    path: .claude-plugin/marketplace.json
-  - repo: check
+  - repo: mastermind
     path: tsconfig.json
-  - repo: check
-    path: tests/pane.test.tsx
-  - repo: check
-    path: README.md
+  - repo: mastermind
+    path: .gitignore
+  - repo: mastermind
+    path: hooks/work.test.tsx
 ---
 
 ## Ce que ça fait
@@ -180,7 +178,7 @@ Ensuite :
 npx tsc -p ./greeter
 ```
 
-`.claude-plugin/types/` est régénéré à chaque chargement : gardez-le hors de git. Les deux mods Narsil le listent dans `.gitignore`.
+`.claude-plugin/types/` est régénéré à chaque chargement : gardez-le hors de git. Narsil Mastermind le liste dans son `.gitignore`.
 
 Un dossier que la session ne recharge pas à chaud (celui d’un plugin installé, ou un `--plugin-dir` sous `claude -p`) ne reçoit jamais ces fichiers. Vérifiez les types d’un tel mod avec le `tsconfig.json` affiché dans l’en-tête de `claude-code.d.ts`, conservé hors du dossier du mod, son `include` pointant vers une copie du fichier de déclarations et vers les dossiers `hooks`, `types` et `tests` du mod.
 
@@ -194,11 +192,10 @@ Un dossier que la session ne recharge pas à chaud (celui d’un plugin install�
 
 ## Pour aller plus loin
 
-Les deux mods Narsil fournissent un fichier de marketplace qui liste le mod avec `"source": "./"` : le `.claude-plugin/marketplace.json` de narsil-pet nomme la marketplace `narsil`, et celui de narsil-check la nomme `narsil-check`. Leurs README installent le mod avec deux lignes au prompt de Claude Code :
+Narsil Mastermind fournit un fichier de marketplace, `.claude-plugin/marketplace.json`, qui nomme la marketplace `narsil-mastermind` et liste le mod avec `"source": "./"`. Son README l’installe avec une seule ligne au prompt de Claude Code, sous Windows avec Node.js installé :
 
 ```text
-/plugin marketplace add davshn/narsil-pet
-/plugin install narsil-pet@narsil
+/plugin install narsil-mastermind --marketplace davshn/narsil-mastermind
 ```
 
-et le mettent à jour avec `/plugin marketplace update` suivi de `/plugin update`. Le README de narsil-check décrit le flux de travail local de ce guide : ajoutez le dossier de votre copie avec `claude plugin marketplace add`, et les modifications arrivent avec `/reload-plugins`, sans réinstallation. Son `tsconfig.json` est le `extends` d’une ligne vu plus haut, et son dossier `tests/` contient un `*.test.tsx` par fonctionnalité ; `tests/pane.test.tsx` monte le panneau avec une constante `PANE`, de la même façon que l’exemple du skill.
+La section « Development » de son README lance les deux vérifications de ce guide sur le dossier du mod lui-même, `claude plugin validate .` et `claude plugin test .`, à côté des tests du hub et de la fenêtre. Son `tsconfig.json` est le `extends` d’une ligne vu plus haut, et `.claude-plugin/types/` figure dans son `.gitignore`. Ses tests se trouvent à côté du code sous la forme `hooks/*.test.ts` et `hooks/*.test.tsx`, par exemple `hooks/work.test.tsx`, qui importe `expect`, `mock` et `test` depuis `claude-code/testing` et utilise un faux hub (`hooks/hub-fake.ts`) pour qu’aucun test n’ait besoin du vrai. Narsil Mastermind ne dessine rien par les surfaces, si bien qu’aucun de ses tests ne monte un composant.

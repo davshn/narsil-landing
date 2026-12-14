@@ -1,33 +1,36 @@
 # Narsil Workshop
 
-> Narsil Workshop is a free, educational site that teaches, step by step, how to build Claude Code mods like Narsil (a status pet that shows above the prompt whether Claude is working, waiting, done, or stuck) and Narsil Check (a side panel that reviews the branch, CI, dependencies, and vulnerabilities), and a Narsil desk bot with a body (an ESP32-P4 touch screen in the belly and a holographic ESP32-S3 head) that talks through Xiaozhi and Claude on your own server and shows GitHub pull requests and the Narsil status.
+> Narsil Workshop is a free, educational site that teaches, step by step, how to build Claude Code mods and Narsil Mastermind with Claude. Narsil Mastermind is a voice assistant for Claude Code: a mod in every session, a local hub on 127.0.0.1, and a window with a live map of Claude's work, the chat, projects, an orchestrator, vulnerabilities, Narsil's levels and moods, and permissions and questions you answer by voice.
 
 The site is available in English, Spanish, Italian, French, and Brazilian Portuguese. It has no backend and no analytics, and it never asks for tokens or keys. Claude and Claude Code are trademarks of Anthropic, PBC; this project is not affiliated with or endorsed by Anthropic.
 
 ## Learning paths
 
-- Your own status pet: a mod like Narsil (states, animations, every conversation, floating window, voice, context and cache clocks, phone alerts)
-- Your own review panel: a mod like Narsil Check (CI steps, branch behind its remote, dependency updates by risk, OSV.dev vulnerabilities, tools for Claude)
-- A Narsil desk bot: an ESP32-P4 touch screen in the belly with tasks and pull requests, a holographic ESP32-S3 head with Narsil's face connected over UART, and a voice through Xiaozhi with Claude on a self-hosted server
+- Narsil Mastermind: the mod, the hub, the session reports, the window, the mind map, the chat and queued prompts, permissions and questions, the ear, dictation, reading aloud, approving by voice, projects, the orchestrator, Plan and Warnings, OSV.dev vulnerabilities, Narsil's levels and moods, and keys and privacy
+- Experimental: Narsil for Android, an app that hosts claude.ai with Narsil's band and alerts, and Narsil Watch, a Wear OS app with your limits and conversations. Both read the state the Narsil mod publishes on a private ntfy.sh topic.
 
-Experimental: Narsil in Claude, an extension for Firefox and Vivaldi on Android that shows the Narsil status inside claude.ai. It relies on the structure of the claude.ai page, not on a public API, so a Claude update can break it.
+The Narsil desk bot is now part of Anduril, a separate mod by the same author; its guides will live at anduril.davshn.tech.
 
 ## Pages
 
 - [Home (English)](/en/)
 - [Home (Spanish)](/es/)
-- [Mod fundamentals](/en/mods/): what a mod is made of, the $ object, installing and testing, surfaces, and the GPL v3
-- [Tools](/en/tools/): small in-browser tools that run the mods' rules with your own values, such as the [semver classifier](/en/tools/semver/), the [XP calculator](/en/tools/xp/), the [priority simulator](/en/tools/priority/), the [context fill estimator](/en/tools/context/), the [cache clock](/en/tools/cache/) and the [bot server configuration](/en/tools/bot-config/) generator
+- [Mod fundamentals](/en/mods/): what a mod is made of, the $ object, installing and testing, surfaces, and the MIT license
+- [Narsil Mastermind](/en/mods/mastermind/)
+- [Narsil for Android](/en/android/)
+- [Narsil Watch](/en/watch/)
+- [Tools](/en/tools/): small in-browser tools that run Narsil Mastermind's rules with your own values: the [XP calculator](/en/tools/xp/) and the [cache clock](/en/tools/cache/)
 - [Support the project](/en/support/)
 
 ## Source code
 
-- [Narsil](https://github.com/davshn/narsil-pet)
-- [Narsil Check](https://github.com/davshn/narsil-check)
+- [Narsil Mastermind](https://github.com/davshn/narsil-mastermind)
+- [Narsil for Android](https://github.com/davshn/narsil-android)
+- [Narsil Watch](https://github.com/davshn/narsil-watch)
 
 ## License
 
-Site code and example code: MIT. Guide text: CC BY-SA 4.0. Code quoted from Narsil and Narsil Check, and the interactive tools' logic adapted from them: GPL-3.0-or-later.
+Site code and example code: MIT. Guide text: CC BY-SA 4.0. Code quoted from Narsil Mastermind and Narsil for Android: MIT; from Narsil and Narsil Watch: GPL-3.0-or-later.
 
 ## Pricing
 

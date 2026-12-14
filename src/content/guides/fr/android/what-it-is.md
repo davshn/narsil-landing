@@ -21,7 +21,7 @@ sources:
 
 ## Ce que ça fait
 
-Narsil pour Android est une application pour téléphone qui réunit deux choses au même endroit : l’application web de Claude, `claude.ai`, et les alertes que le [mod Narsil](/fr/mods/pet/phone-and-watch/) envoie à votre téléphone. Vous l’ouvrez comme n’importe quelle application. À l’intérieur, vous voyez le vrai `claude.ai`, connecté avec votre compte : vous approuvez les autorisations, répondez aux questions, envoyez des fichiers et lisez des conversations entières comme toujours. Par-dessus, Narsil ajoute ses propres touches :
+Narsil pour Android est une application pour téléphone qui réunit deux choses au même endroit : l’application web de Claude, `claude.ai`, et les alertes que le [mod Narsil](https://github.com/davshn/narsil-pet) envoie à votre téléphone. Vous l’ouvrez comme n’importe quelle application. À l’intérieur, vous voyez le vrai `claude.ai`, connecté avec votre compte : vous approuvez les autorisations, répondez aux questions, envoyez des fichiers et lisez des conversations entières comme toujours. Par-dessus, Narsil ajoute ses propres touches :
 
 - **Les couleurs de Narsil.** Claude porte la palette mer de nuit de Narsil Skin, claire de 6:00 à 17:59 et sombre le reste de la journée, quelle que soit l’apparence choisie dans Claude ([guide 5](/fr/android/colors-and-mode/)).
 - **La bande.** Juste au-dessus de la zone où vous écrivez, une bande montre la conversation ouverte : Narsil dans la pose de son état, l’état (`TRABAJANDO` (au travail), `TE NECESITA` (a besoin de vous), `TERMINADA` (terminée) ou `EN REPOSO` (au repos)), le contexte utilisé, le compte à rebours du cache et la dernière chose que Claude a dite ([guide 3](/fr/android/conversation-band/)).
@@ -70,7 +70,7 @@ L’application lit deux sujets sur [ntfy.sh](https://ntfy.sh), tous deux créé
 - **Votre sujet**, comme `narsil-0000000000example0`, où le mod publie une alerte quand une conversation se termine, a besoin de vous ou échoue.
 - **`<your topic>-estado`** (« état »), où le mod publie un état silencieux à la fin d’un tour et avec chaque question : le niveau de Narsil, son image à son étape, la durée d’un cache et le décompte ntfy.sh des messages du jour.
 
-Le mod n’envoie les deux que pendant que vous écrivez à Claude par Remote Control, c’est-à-dire depuis le téléphone ou le web. Dès que vous écrivez de nouveau au bureau, il s’arrête. Il se limite aussi à 200 messages par jour, sous la marge gratuite de ntfy.sh. [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/) explique en détail le côté du mod.
+Le mod n’envoie les deux que pendant que vous écrivez à Claude par Remote Control, c’est-à-dire depuis le téléphone ou le web. Dès que vous écrivez de nouveau au bureau, il s’arrête. Il se limite aussi à 200 messages par jour, sous la marge gratuite de ntfy.sh. [Le README de narsil-pet](https://github.com/davshn/narsil-pet) explique en détail le côté du mod.
 
 Sans le mod, l’application fonctionne toujours comme Claude aux couleurs de Narsil, la bande montre toujours l’état, le contexte, le cache et le dernier événement de chaque conversation, et le bloc vos limites : tout cela vient de `claude.ai` lui-même. Ce que vous perdez, c’est ce que seul votre ordinateur sait : les alertes, le niveau de Narsil, son étape dans les images (l’icône de l’application la remplace), le décompte ntfy.sh et la vraie durée du cache (la bande suppose 60 minutes).
 
@@ -286,5 +286,5 @@ Une notification devrait arriver en une ou deux secondes. Ensuite, remettez votr
 - Le [guide 2](/fr/android/webview-host/) ouvre l’hôte WebView : comment les scripts sont assemblés et comment la page parle à l’application.
 - Le [guide 6](/fr/android/alerts-service/) suit une alerte depuis ntfy.sh jusqu’au volet des notifications.
 - Le [guide 7](/fr/android/encryption-and-settings/) explique la clé, les réglages, et ce qu’une personne qui lit votre sujet peut encore voir.
-- Le côté du mod est dans [Les alertes sur votre téléphone et votre montre](/fr/mods/pet/phone-and-watch/). Le même état `-estado` alimente aussi [Narsil Watch](/fr/watch/what-it-is/).
+- Le côté du mod est dans [le README de narsil-pet](https://github.com/davshn/narsil-pet). Le même état `-estado` alimente aussi [Narsil Watch](/fr/watch/what-it-is/).
 - Le code source est sur [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

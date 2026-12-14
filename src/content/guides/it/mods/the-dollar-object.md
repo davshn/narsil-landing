@@ -1,18 +1,24 @@
 ---
 title: L'oggetto $
-description: Le aree dell'interfaccia del motore che ogni hook riceve, con le loro firme reali e dove narsil-pet e narsil-check usano ciascuna.
+description: Le aree dell'interfaccia del motore che ogni hook riceve, con le loro firme reali e dove Narsil Mastermind usa ciascuna.
 route: mods
 order: 2
-updated: 2026-11-18
-verifiedWith: 2.1.325
+updated: 2026-12-14
+verifiedWith: 2.1.332
 sources:
-  - repo: pet
+  - repo: mastermind
     path: hooks/register.tsx
-  - repo: pet
-    path: types/index.d.ts
-  - repo: check
-    path: hooks/register.tsx
-  - repo: check
+  - repo: mastermind
+    path: hooks/hub.ts
+  - repo: mastermind
+    path: hooks/window.ts
+  - repo: mastermind
+    path: hooks/work/register.ts
+  - repo: mastermind
+    path: hooks/boss/register.ts
+  - repo: mastermind
+    path: hooks/idea/register.ts
+  - repo: mastermind
     path: types/index.d.ts
 ---
 
@@ -20,7 +26,7 @@ sources:
 
 Ogni hook riceve `$`, l'interfaccia del motore. Una mod non ha Node né browser, quindi `$` è il suo unico modo per raggiungere l'esterno: lo schermo, i suoi dati salvati, l'orologio, la rete, i processi, i file, la sessione, il modello, gli strumenti e i comandi.
 
-Questa guida è una mappa di `$`. Mostra quale area fa cosa, così puoi chiedere a Claude la cosa giusta e riconoscere una chiamata che non esiste. Ogni metodo compare con la sua firma come la dichiara Claude Code 2.1.325, e con il punto in cui la usano le mod di Narsil.
+Questa guida è una mappa di `$`. Mostra quale area fa cosa, così puoi chiedere a Claude la cosa giusta e riconoscere una chiamata che non esiste. Ogni metodo compare con la sua firma come la dichiara Claude Code 2.1.332, e con il punto in cui la usa Narsil Mastermind.
 
 `$` ha più di quanto trovi qui (temi, impostazioni, agenti, telemetria e altro). Il file di dichiarazioni, `claude-code.d.ts`, documenta ogni nome e ogni metodo con il suo commento di documentazione e un esempio.
 
@@ -34,24 +40,24 @@ import type { EngineInterface } from 'claude-code'
 
 Un helper che riceve `$: EngineInterface` può usare le stesse chiamate di un hook.
 
-| Area        | A cosa serve                                                                                      | Usata in                                   |
-| ----------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `$.ui`      | Toast, notifiche, righe di log, la riga di stato, i pannelli, gli appunti, le tabelle di elementi | entrambe                                   |
-| `$.store`   | Dati JSON conservati tra una sessione e l'altra                                                   | entrambe                                   |
-| `$.state`   | Valori con nome per la sessione, letti durante il disegno                                         | entrambe, tramite `atom`, `read`, `update` |
-| `$.clock`   | L'ora e i timer                                                                                   | entrambe                                   |
-| `$.process` | Comandi sull'host                                                                                 | entrambe                                   |
-| `$.http`    | Richieste di rete tramite l'host                                                                  | entrambe                                   |
-| `$.fs`      | File                                                                                              | entrambe                                   |
-| `$.session` | La directory, l'id, il consumo e le superfici della sessione                                      | entrambe                                   |
-| `$.model`   | Completamenti singoli                                                                             | entrambe                                   |
-| `$.tool`    | Strumenti che il modello può chiamare                                                             | narsil-check                               |
-| `$.command` | Comandi slash                                                                                     | entrambe                                   |
-| `$.mcp`     | Chiamare gli strumenti di un server MCP connesso                                                  | narsil-check                               |
-| `$.prompt`  | La casella del prompt e l'invio di prompt                                                         | entrambe                                   |
-| `$.audio`   | Voce e suoni                                                                                      | narsil-pet                                 |
-| `$.env`     | Variabili d'ambiente                                                                              | narsil-pet                                 |
-| `$.plugin`  | Il nome e la cartella del plugin stesso                                                           | narsil-pet                                 |
+| Area        | A cosa serve                                                                                      | Usata in Narsil Mastermind                                         |
+| ----------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `$.ui`      | Toast, notifiche, righe di log, la riga di stato, i pannelli, gli appunti, le tabelle di elementi | non usata da Narsil Mastermind                                     |
+| `$.store`   | Dati JSON conservati tra una sessione e l'altra                                                   | `hooks/hub.ts`, `hooks/register.tsx`                               |
+| `$.state`   | Valori con nome per la sessione, letti durante il disegno                                         | tramite `atom`, `read`, `update`: `hooks/work/register.ts` e altri |
+| `$.clock`   | L'ora e i timer                                                                                   | `hooks/register.tsx`, `hooks/hub.ts`                               |
+| `$.process` | Comandi sull'host                                                                                 | `hooks/hub.ts`, `hooks/window.ts`, `hooks/register.tsx`            |
+| `$.http`    | Richieste di rete tramite l'host                                                                  | `hooks/hub.ts`                                                     |
+| `$.fs`      | File                                                                                              | `hooks/idea/register.ts`, `hooks/window.ts`                        |
+| `$.session` | La directory, l'id, il consumo e le superfici della sessione                                      | `hooks/register.tsx`, `hooks/idea/register.ts`                     |
+| `$.model`   | Completamenti singoli                                                                             | `hooks/register.tsx`, `hooks/suggest.ts`                           |
+| `$.tool`    | Strumenti che il modello può chiamare                                                             | `hooks/work/register.ts`, `hooks/boss/register.ts` e altri         |
+| `$.command` | Comandi slash                                                                                     | `hooks/register.tsx`                                               |
+| `$.mcp`     | Chiamare gli strumenti di un server MCP connesso                                                  | non usata da Narsil Mastermind                                     |
+| `$.prompt`  | La casella del prompt e l'invio di prompt                                                         | `hooks/register.tsx`, `hooks/idea/register.ts`                     |
+| `$.audio`   | Voce e suoni                                                                                      | non usata da Narsil Mastermind                                     |
+| `$.env`     | Variabili d'ambiente                                                                              | `hooks/hub.ts`, `hooks/window.ts`, `hooks/register.tsx`            |
+| `$.plugin`  | Il nome e la cartella del plugin stesso                                                           | `hooks/hub.ts`, `hooks/window.ts`                                  |
 
 ## Costruiscila con Claude
 
@@ -95,7 +101,7 @@ if (!opened.isPlaced) $.ui.log(`pane waits: ${opened.reason}`)
 - `copy({ text, surface })` mette il testo negli appunti della superficie indicata e si risolve con `{ isCopied: true }` o `{ isCopied: false, reason }`. Un gestore di pressione passa `e.surface`.
 - `resolve(e)` restituisce la tabella di elementi (`Box`, `Text`, `Button` e altri) per la superficie su cui disegna un hook `ui.render`. La guida "Superfici" ne parla.
 
-Il `hooks/register.tsx` di narsil-check usa `$.ui.copy` e `$.ui.toast` insieme in `copyRow`, e apre il suo pannello con `$.ui.open({ id: PANE, title: TITLE })` su `session.start`. Il `hooks/register.tsx` di narsil-pet prova `$.ui.notify` prima del suo script di notifica. Nessuna delle due mod chiama `$.ui.status`; la riga sopra segue l'esempio del file di dichiarazioni.
+Narsil Mastermind non chiama affatto `$.ui`: mostra la sua interfaccia in una finestra Electron propria, non nelle superfici di Claude Code (vedi "Superfici"). Ogni esempio di questa sezione segue gli esempi del file di dichiarazioni.
 
 ### $.store: dati tra le sessioni
 
@@ -111,7 +117,7 @@ for (const key of old) await $.store.delete(key)
 - `set(key, value)` salva dati JSON. Un `Date` torna come stringa ISO e un campo `undefined` viene scartato. Rifiuta una funzione, un ciclo o uno store che superi in totale 4 MiB di JSON.
 - `keys()` si risolve con tutte le chiavi in ordine di inserimento; `delete(key)` ne rimuove una.
 
-Lo store è un file JSON del plugin stesso, nella directory di configurazione di Claude Code dell'utente. narsil-pet ripristina le sue preferenze con `$.store.get(PREFS_KEY)` su `session.start` e ripulisce le vecchie statistiche per sessione con `$.store.keys()` e `$.store.delete(key)`.
+Lo store è un file JSON del plugin stesso, nella directory di configurazione di Claude Code dell'utente. Narsil Mastermind ci tiene due cose: il token con cui è firmato il suo hub e i punti esperienza di Narsil. In `hooks/hub.ts`, `hubToken` legge il token salvato con `$.store.get('hubToken')` e, quando non c'è, ne reclama uno con `$.store.set('hubToken', id, { ifVersion: 0 })`, così due sessioni che partono insieme finiscono con lo stesso token; `set` si risolve con `{ isSet }`, e `ifVersion: 0` scrive solo finché la chiave è assente. In `hooks/register.tsx`, `session.start` ripristina i punti con `$.store.get`. Narsil Mastermind non chiama `$.store.keys()` né `$.store.delete()`.
 
 ### $.state: valori per il disegno
 
@@ -126,7 +132,7 @@ const held = await $.state.get(ref)
 await $.state.set(ref, (held.value ?? 0) + 1, { ifVersion: held.version })
 ```
 
-`get` si risolve con `{ value, version }` (`undefined` alla versione 0 se non è mai stato scritto). `set` con `ifVersion` scrive solo mentre il valore è a quella versione. Le due mod di Narsil usano invece gli helper di `claude-code`, che lo fanno per te:
+`get` si risolve con `{ value, version }` (`undefined` alla versione 0 se non è mai stato scritto). `set` con `ifVersion` scrive solo mentre il valore è a quella versione. Narsil Mastermind usa invece gli helper di `claude-code`, che lo fanno per te:
 
 ```ts
 import { atom, read, update } from 'claude-code'
@@ -137,7 +143,7 @@ const now = await read($, calls)
 await update($, calls, (n) => n + 1)
 ```
 
-La differenza che conta: `$.state` dura per la sessione e `$.store` dura tra le sessioni. Per conservare un valore di stato dopo la fine della sessione, scrivilo anche in `$.store`. Un hook di render non scrive mai lo stato (`$.state.set` durante il disegno viene rifiutato); scrivi da un gestore di pressione o da un altro evento. narsil-pet dichiara tutto il suo stato in `types/index.d.ts` sotto `PluginState['narsil-pet']` e crea ogni valore con `atom` all'inizio di `hooks/register.tsx`.
+La differenza che conta: `$.state` dura per la sessione e `$.store` dura tra le sessioni. Per conservare un valore di stato dopo la fine della sessione, scrivilo anche in `$.store`. Un hook di render non scrive mai lo stato (`$.state.set` durante il disegno viene rifiutato); scrivi da un gestore di pressione o da un altro evento. Narsil Mastermind dichiara tutto il suo stato in `types/index.d.ts` sotto `PluginState['narsil-mastermind']` (`idea`, `boss`, `work` e `proposals`) e crea ogni valore con `atom` all'inizio del file che lo possiede, per esempio `hooks/work/register.ts`, con un'opzione `shape` che dà un nome alla struttura del valore, così un ricaricamento può incontrare valori che una versione precedente aveva salvato.
 
 ### $.clock: ora e timer
 
@@ -151,7 +157,7 @@ once.cancel()
 tick.cancel()
 ```
 
-`now()` si risolve con i millisecondi trascorsi dall'epoch. `sleep(ms, options?)` attende e accetta un `signal`. `after(ms, fn)` e `every(ms, fn)` restituiscono un timer con `cancel()`. Un ricaricamento a caldo annulla i timer in sospeso. narsil-pet avvia la sua finestra con `$.clock.after(10, ...)` e un battito periodico con `$.clock.every(2000, ...)` su `session.start`.
+`now()` si risolve con i millisecondi trascorsi dall'epoch. `sleep(ms, options?)` attende e accetta un `signal`. `after(ms, fn)` e `every(ms, fn)` restituiscono un timer con `cancel()`. Un ricaricamento a caldo annulla i timer in sospeso. Narsil Mastermind avvia il suo primo resoconto con `$.clock.after(0, ...)` e un battito ogni 5 secondi con `$.clock.every(5000, ...)` su `session.start`, e aspetta che il suo hub si avvii con `$.clock.sleep(250)` in `hooks/hub.ts`.
 
 ### $.process, $.http, $.env, $.plugin: l'host
 
@@ -167,7 +173,7 @@ const script = `${$.plugin.root}/scripts/hello.sh`
 - `env.get(name)` si risolve con la variabile o con `undefined`. Il nome deve essere una stringa letterale, così validate può elencare ciò che il modulo legge.
 - `plugin.root` è la cartella del plugin (assoluta) e `plugin.name` il suo nome nel manifest. Entrambi sono semplici stringhe, non chiamate.
 
-narsil-check esegue i gestori di pacchetti e `gh` con `$.process.run` e interroga i registri e OSV.dev con `$.http.fetch`. narsil-pet legge `OS` con `$.env.get` e costruisce i percorsi degli script a partire da `$.plugin.root`.
+Narsil Mastermind legge lo stato del suo repository con `gh` e `git` tramite `$.process.run` in `hooks/register.tsx`, e parla con il suo hub locale (`127.0.0.1`, porta 47290) con `$.http.fetch` in `hooks/hub.ts`. Legge `OS` con `$.env.get` prima di avviare l'hub, e costruisce il percorso dello script dell'hub a partire da `$.plugin.root`. Un processo che deve sopravvivere alla sessione si avvia staccato tramite `Start-Process` di PowerShell con `$.process.run`, perché un figlio di `$.process.spawn` muore con la mod.
 
 ### $.fs: file
 
@@ -180,7 +186,7 @@ if (await $.fs.exists(path)) {
 const entries = await $.fs.list(await $.session.cwd())
 ```
 
-`read(path)` si risolve con il testo (o con i byte, con `{ as: 'bytes' }`) e rifiuta quando il file manca o supera 4 MiB. `write(path, text)` crea il file e le sue directory. `exists(path)` e `list(path?)` fanno quello che dice il nome; ogni voce di `list` ha `name`, `kind`, `size`, `mtimeMs` e `isLink`. L'helper `readJson` di narsil-check è `$.fs.exists` seguito da `$.fs.read`.
+`read(path)` si risolve con il testo (o con i byte, con `{ as: 'bytes' }`) e rifiuta quando il file manca o supera 4 MiB. `write(path, text)` crea il file e le sue directory. `exists(path)` e `list(path?)` fanno quello che dice il nome; ogni voce di `list` ha `name`, `kind`, `size`, `mtimeMs` e `isLink`. Il facilitatore di progetti di Narsil Mastermind, in `hooks/idea/register.ts`, legge e scrive il record di progetto `docs/project/project.json` con `$.fs.exists`, `$.fs.read` e `$.fs.write`, nella cartella di `$.session.root()`.
 
 ### $.session: la sessione stessa
 
@@ -191,7 +197,7 @@ const usage = await $.session.usage()
 const inApp = (await $.session.surfaces()).some((s) => s !== 'terminal')
 ```
 
-`cwd()` è la directory in cui gira la sessione, `id()` il suo id, `usage()` quando è iniziata e quanto è piena la finestra di contesto, e `surfaces()` tutte le superfici su cui disegna. narsil-pet le legge tutte e quattro; narsil-check legge `cwd()`.
+`cwd()` è la directory in cui gira la sessione, `id()` il suo id, `usage()` quando è iniziata e quanto è piena la finestra di contesto, e `surfaces()` tutte le superfici su cui disegna. Narsil Mastermind legge `cwd()` e `usage()`, e anche `$.session.repo()` (se la cartella è in un repository), `$.session.root()` e `$.session.messages()` (per ricostruire la sua chat dopo un ricaricamento); non chiama `id()` né `surfaces()`, e prende l'id di sessione dell'app desktop dalla variabile d'ambiente `CLAUDE_CODE_HOST_SESSION_ID`.
 
 ### $.model: completamenti
 
@@ -207,7 +213,7 @@ const color = reply.isAnswered ? reply.text : `no answer: ${reply.reason}`
 const forked = await $.model.fork({ prompt: 'Summarize this session in one sentence.' })
 ```
 
-`complete` esegue un completamento senza strumenti e senza cronologia e si risolve sempre con un risultato: `isAnswered` con `text`, oppure `isAnswered: false` con un `reason`. `fork` esegue un completamento senza strumenti sulla trascrizione della sessione stessa. Entrambi contano nel costo della sessione. narsil-pet scrive i suoi consigli con `$.model.complete({ model: 'haiku', ... })` e i consigli più approfonditi con `$.model.fork`; narsil-check chiede a Haiku perché un aggiornamento è rischioso.
+`complete` esegue un completamento senza strumenti e senza cronologia e si risolve sempre con un risultato: `isAnswered` con `text`, oppure `isAnswered: false` con un `reason`. `fork` esegue un completamento senza strumenti sulla trascrizione della sessione stessa. Entrambi contano nel costo della sessione. Narsil Mastermind usa `$.model.complete` con Haiku per indovinare il tuo prossimo messaggio (`hooks/suggest.ts`) e per scrivere il breve riepilogo che viene letto ad alta voce (`hooks/register.tsx`); non chiama `$.model.fork`.
 
 ### $.tool e $.command: ciò che possono chiamare il modello e la persona
 
@@ -238,7 +244,7 @@ on('tool.call', { tool: 'mcp__greeter__add_note' }, async ($, e) => {
 })
 ```
 
-`command.register` dichiara `/<name>`; un hook `command.run` su `{ command: '<name>' }` gli risponde con `{ text }`. `tool.register` dichiara uno strumento chiamato `mcp__<plugin>__<name>`; un hook `tool.call` su quel nome gli risponde. Entrambi si registrano da `session.start`. Questo schema è adattato dal `hooks/register.tsx` di narsil-check, che registra i suoi quattro strumenti per la lista di attività in `registerTools` e risponde a ciascuno con `{ result }` o `{ deny }`.
+`command.register` dichiara `/<name>`; un hook `command.run` su `{ command: '<name>' }` gli risponde con `{ text }`. `tool.register` dichiara uno strumento chiamato `mcp__<plugin>__<name>`; un hook su quel nome gli risponde, con `{ result }` o `{ deny }`: il file di dichiarazioni dice di rispondere da `tool.run`, che sta dietro il controllo dei permessi, mentre `tool.call` risponde prima di esso. Entrambi si registrano da `session.start`. Narsil Mastermind registra i suoi strumenti così: `hooks/work/register.ts` registra `set_warnings` con `$.tool.register` e `setWarnings` gli risponde con `{ result }` o `{ deny }`, da un hook `tool.run` in `hooks/register.tsx`; `hooks/boss/register.ts` registra `orchestrator_mode` allo stesso modo. L'esempio qui sopra usa `tool.call` solo per restare breve.
 
 ### $.mcp, $.prompt, $.audio
 
@@ -249,10 +255,10 @@ await $.prompt.submit({ text: 'List the files changed today' })
 await $.audio.speak('Done')
 ```
 
-- `mcp.call(server, tool, args?)` chiama uno strumento su un server MCP connesso con la connessione del motore stesso e si risolve con blocchi `content` e `isError`. narsil-check legge così i server di sessione dell'app desktop.
-- `prompt.fill({ text })` mette del testo nella casella del prompt come bozza. narsil-pet lo usa quando scegli un passo successivo suggerito.
-- `prompt.submit({ text })` accoda un prompt che avvia un proprio turno appena la sessione è inattiva. narsil-check lo usa per affidare un'attività a Claude.
-- `audio.speak(text)` parla con il sintetizzatore della piattaforma. narsil-pet ricorre a questo quando il suo script vocale non è disponibile.
+- `mcp.call(server, tool, args?)` chiama uno strumento su un server MCP connesso con la connessione del motore stesso e si risolve con blocchi `content` e `isError`. Narsil Mastermind non usa `$.mcp`.
+- `prompt.fill({ text })` mette del testo nella casella del prompt come bozza. Narsil Mastermind non lo usa.
+- `prompt.submit({ text })` accoda un prompt che avvia un proprio turno appena la sessione è inattiva. Narsil Mastermind lo usa per passare alla sessione i prompt che detti nella sua finestra, e lo usa anche il comando `/idea` del facilitatore (`hooks/register.tsx`, `hooks/idea/register.ts`).
+- `audio.speak(text)` parla con il sintetizzatore della piattaforma. Narsil Mastermind non lo usa: la sua voce gira nella sua finestra.
 
 ## Errori comuni e come testarlo
 
@@ -260,12 +266,13 @@ await $.audio.speak('Done')
 - **Scrivere lo stato durante il disegno.** `$.state.set` dentro un hook `ui.render` viene rifiutato. Scrivi da `onPress` o da un altro evento.
 - **Chiavi di stato o nomi di variabili calcolati.** `plugin` e `key` in un riferimento di stato, e il nome passato a `$.env.get`, devono essere letterali nel sorgente.
 - **Ignorare la forma dei risultati.** `$.model.complete`, `$.ui.notify`, `$.ui.open` e `$.ui.copy` si risolvono con un risultato che dice se ha funzionato, invece di rifiutare. Controlla `isAnswered`, `isSent`, `isPlaced` o `isCopied`.
-- **Dimenticare che le chiamate possono fallire.** Entrambe le mod avvolgono le chiamate facoltative in `.catch(() => undefined)`, così un singolo errore non ferma un hook.
+- **Dimenticare che le chiamate possono fallire.** Narsil Mastermind avvolge le chiamate facoltative in `.catch(() => undefined)`, così un singolo errore non ferma un hook.
 
 `claude plugin validate` elenca ogni chiamata a `$` che il modulo fa (`calls: $.state.get, $.ui.toast, ...`), le chiavi di stato che legge e scrive e i nomi di variabili d'ambiente che usa. Il controllo dei tipi rispetto al file di dichiarazioni individua un nome di metodo o un argomento sbagliato prima che una sessione carichi la mod.
 
 ## Per andare oltre
 
-- `hooks/register.tsx` di narsil-pet: `session.start` usa `$.command.register`, `$.store.get`, `$.env.get`, `$.session.usage`, `$.session.cwd`, `$.clock.after` e `$.clock.every` in un solo hook.
-- `hooks/register.tsx` di narsil-check: `registerTools` per `$.tool.register`, gli hook `tool.call` su `mcp__narsil-check__...` che rispondono a quegli strumenti, e `copyRow` per `$.ui.copy`.
-- Entrambi i file `types/index.d.ts`: le dichiarazioni `PluginState` dietro ogni `atom`.
+- `hooks/register.tsx` di Narsil Mastermind: `session.start` usa `$.command.register`, `$.store.get`, `$.clock.after` e `$.clock.every`, e avvia ogni parte con una funzione che registra i suoi strumenti.
+- `hooks/hub.ts`: `$.store.get` e `$.store.set` con `ifVersion`, `$.http.fetch`, `$.process.run` e `$.env.get` in un solo posto.
+- `hooks/work/register.ts`: `$.tool.register`, `atom`, `read` e `update`, e le risposte `{ result }` e `{ deny }` di `setWarnings`.
+- `types/index.d.ts`: le dichiarazioni `PluginState` dietro ogni `atom`.

@@ -231,7 +231,7 @@ export function phoneMessage(topic: string, kind: PhoneKind, title: string, text
 }
 ```
 
-`PRIORITY` es 3 para `done` y 4 para `question` y `error`. `TAGS` guarda una etiqueta de emoji por tipo (`white_check_mark`, `raising_hand`, `warning`). `phoneIcon` construye la dirección del dibujo a partir de la etapa de Narsil y la pose del aviso: los dibujos de la cría están en la raíz de `assets/`, cada etapa posterior en una carpeta `etapaN/`, y la pose es `terminado`, `necesita` o `error`, siempre en la variante oscura (`-oscuro.png`). `OPEN_CLAUDE` es el único botón, `Abrir Claude`, hacia `https://claude.ai/code`. El cuerpo puede terminar con la lista de conversaciones abiertas y, en el mensaje 200 del día, con `(último aviso de hoy: mañana sigo)`. [Avisos en el móvil y el reloj](/es/mods/pet/phone-and-watch/) explica cuándo envía el mod.
+`PRIORITY` es 3 para `done` y 4 para `question` y `error`. `TAGS` guarda una etiqueta de emoji por tipo (`white_check_mark`, `raising_hand`, `warning`). `phoneIcon` construye la dirección del dibujo a partir de la etapa de Narsil y la pose del aviso: los dibujos de la cría están en la raíz de `assets/`, cada etapa posterior en una carpeta `etapaN/`, y la pose es `terminado`, `necesita` o `error`, siempre en la variante oscura (`-oscuro.png`). `OPEN_CLAUDE` es el único botón, `Abrir Claude`, hacia `https://claude.ai/code`. El cuerpo puede terminar con la lista de conversaciones abiertas y, en el mensaje 200 del día, con `(último aviso de hoy: mañana sigo)`. [El README de narsil-pet](https://github.com/davshn/narsil-pet) explica cuándo envía el mod.
 
 Fíjate en lo que el mod no envía: una etiqueta `conv-` ni una dirección `click`. Así que, con el mod de hoy, cada turno terminado es su propia notificación, y cada toque abre `claude.ai/code`, donde Remote Control lista tus conversaciones.
 
@@ -414,6 +414,6 @@ Para probar las reglas, ejecuta `./gradlew testDebugUnitTest`: `AlertTest.kt` co
 
 - La [guía 7](/es/android/encryption-and-settings/) abre `Seal.unseal`, el primer paso de `take`, y explica la pantalla de configuración y sus botones.
 - La [guía 3](/es/android/conversation-band/) reutiliza `NtfyStream` para `<topic>-estado`, desde `since=12h`.
-- Del lado del mod, [Avisos en el móvil y el reloj](/es/mods/pet/phone-and-watch/) explica cuándo envía el mod, el límite diario de 200 y el tema.
+- Del lado del mod, [el README de narsil-pet](https://github.com/davshn/narsil-pet) explica cuándo envía el mod, el límite diario de 200 y el tema.
 - [Narsil Watch](/es/watch/what-it-is/) muestra el estado de Narsil en un reloj Wear OS, desde el mismo tema `-estado`.
 - El código fuente está en [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

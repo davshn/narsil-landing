@@ -24,12 +24,12 @@ test.describe('Mod fundamentals', () => {
     test(`/${locale}/mods/${FIRST_GUIDE}/ renders the guide template`, async ({ page }) => {
       await page.goto(`/${locale}/mods/${FIRST_GUIDE}/`)
       await expect(page.locator('html')).toHaveAttribute('lang', /^[a-z]{2}(?:-[A-Z]{2})?$/v)
-      await expect(page.locator('[data-guide-meta]')).toContainText('2.1.325')
+      await expect(page.locator('[data-guide-meta]')).toContainText('2.1.332')
       await expect(page.locator('[data-guide-body] h2')).toHaveCount(6)
       await expect(page.locator('[data-guide-body] pre.astro-code').first()).toBeVisible()
       await expect(page.locator('[data-guide-sources] a').first()).toHaveAttribute(
         'href',
-        /^https:\/\/github\.com\/davshn\/narsil-(?:pet|check)\/blob\/main\//v,
+        /^https:\/\/github\.com\/davshn\/narsil-mastermind\/blob\/main\//v,
       )
       await expect(page.locator('[data-direction="previous"]')).toHaveCount(0)
       await expect(page.locator('[data-direction="next"]')).toHaveCount(1)
@@ -61,8 +61,8 @@ test.describe('Mod fundamentals', () => {
     '/en/support/',
     '/en/mods/',
     `/en/mods/${FIRST_GUIDE}/`,
-    '/en/mods/pet/',
-    '/en/mods/pet/every-conversation/',
+    '/en/mods/mastermind/',
+    '/en/mods/mastermind/what-it-is/',
   ]) {
     test(`${path} links to no private repository`, async ({ page }) => {
       await page.goto(path)
@@ -74,49 +74,49 @@ test.describe('Mod fundamentals', () => {
   }
 })
 
-const PET_GUIDES = [
-  'states',
-  'art-and-animations',
-  'every-conversation',
-  'tasks-and-subagents',
-  'floating-window',
-  'voice-and-alerts',
-  'context-and-limits',
-  'cache-clock',
-  'command-reactions',
-  'waiting-permissions',
-  'tips-with-haiku',
-  'next-steps',
-  'experience-and-growth',
-  'quiet-mode',
-  'phone-and-watch',
-  'session-summary',
-  'your-commands',
+const MASTERMIND_GUIDES = [
+  'what-it-is',
+  'the-hub',
+  'session-reports',
+  'the-window',
+  'mind-map',
+  'chat-and-prompts',
+  'permissions-and-questions',
+  'the-ear',
+  'dictation',
+  'reading-aloud',
+  'approving-by-voice',
+  'projects',
+  'orchestrator',
+  'plan-and-warnings',
+  'vulnerabilities',
+  'narsil-levels-and-mood',
+  'keys-and-privacy',
 ]
 
-test.describe('Status pet path', () => {
+test.describe('Narsil Mastermind path', () => {
   for (const locale of locales) {
     const t = useTranslations(locale)
 
-    test(`/${locale}/mods/pet/ lists the pet guides in order`, async ({ page }) => {
-      await page.goto(`/${locale}/mods/pet/`)
-      await expect(page.getByRole('heading', { level: 1, name: t.pet.title })).toBeVisible()
+    test(`/${locale}/mods/mastermind/ lists the Mastermind guides in order`, async ({ page }) => {
+      await page.goto(`/${locale}/mods/mastermind/`)
+      await expect(page.getByRole('heading', { level: 1, name: t.mastermind.title })).toBeVisible()
       const hrefs = await page
         .locator('[data-guide-list] a')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
-      expect(hrefs).toEqual(PET_GUIDES.map((slug) => `/${locale}/mods/pet/${slug}/`))
+      expect(hrefs).toEqual(MASTERMIND_GUIDES.map((slug) => `/${locale}/mods/mastermind/${slug}/`))
     })
 
-    test(`/${locale}/ links the first learning path to the pet path`, async ({ page }) => {
+    test(`/${locale}/ links the first learning path to the Mastermind path`, async ({ page }) => {
       await page.goto(`/${locale}/`)
       await page.locator('#routes .path-card-link').first().click()
-      await expect(page).toHaveURL(new RegExp(`/${locale}/mods/pet/$`, 'v'))
+      await expect(page).toHaveURL(new RegExp(`/${locale}/mods/mastermind/$`, 'v'))
     })
   }
 
-  for (const slug of PET_GUIDES) {
-    test(`/en/mods/pet/${slug}/ follows the path template`, async ({ page }) => {
-      await page.goto(`/en/mods/pet/${slug}/`)
+  for (const slug of MASTERMIND_GUIDES) {
+    test(`/en/mods/mastermind/${slug}/ follows the path template`, async ({ page }) => {
+      await page.goto(`/en/mods/mastermind/${slug}/`)
       await expect(page.locator('[data-guide-body] > h2')).toHaveText([
         'What it does',
         'How it works inside',
@@ -127,82 +127,18 @@ test.describe('Status pet path', () => {
       ])
       await expect(page.locator('.guide-breadcrumb a').nth(1)).toHaveAttribute(
         'href',
-        '/en/mods/pet/',
+        '/en/mods/mastermind/',
       )
       await expect(page.locator('[data-guide-sources] a').first()).toHaveAttribute(
         'href',
-        /^https:\/\/github\.com\/davshn\/narsil-pet\/blob\/main\//v,
-      )
-    })
-  }
-})
-
-const CHECK_GUIDES = [
-  'side-panel',
-  'work-map',
-  'session-environment',
-  'connectors',
-  'pr-ci',
-  'branch-behind',
-  'ecosystems',
-  'classifying-updates',
-  'blocking-dependencies',
-  'release-age',
-  'pinned-versions',
-  'explain-major',
-  'trivial-updates',
-  'creating-the-pr',
-  'vulnerabilities',
-  'to-dos',
-  'tools-for-claude',
-  'kotlin-gradle-agp',
-]
-
-test.describe('Review panel path', () => {
-  for (const locale of locales) {
-    const t = useTranslations(locale)
-
-    test(`/${locale}/mods/check/ lists the check guides in order`, async ({ page }) => {
-      await page.goto(`/${locale}/mods/check/`)
-      await expect(page.getByRole('heading', { level: 1, name: t.check.title })).toBeVisible()
-      const hrefs = await page
-        .locator('[data-guide-list] a')
-        .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
-      expect(hrefs).toEqual(CHECK_GUIDES.map((slug) => `/${locale}/mods/check/${slug}/`))
-    })
-
-    test(`/${locale}/ links the second learning path to the check path`, async ({ page }) => {
-      await page.goto(`/${locale}/`)
-      await page.locator('#routes .path-card-link').nth(1).click()
-      await expect(page).toHaveURL(new RegExp(`/${locale}/mods/check/$`, 'v'))
-    })
-  }
-
-  for (const slug of CHECK_GUIDES) {
-    test(`/en/mods/check/${slug}/ follows the path template`, async ({ page }) => {
-      await page.goto(`/en/mods/check/${slug}/`)
-      await expect(page.locator('[data-guide-body] > h2')).toHaveText([
-        'What it does',
-        'How it works inside',
-        'Build it with Claude',
-        'Reference code',
-        'Common mistakes and how to test it',
-        'Going further',
-      ])
-      await expect(page.locator('.guide-breadcrumb a').nth(1)).toHaveAttribute(
-        'href',
-        '/en/mods/check/',
-      )
-      await expect(page.locator('[data-guide-sources] a').first()).toHaveAttribute(
-        'href',
-        /^https:\/\/github\.com\/davshn\/narsil-check\/blob\/main\//v,
+        /^https:\/\/github\.com\/davshn\/narsil-mastermind\/blob\/main\//v,
       )
     })
   }
 })
 
 test.describe('Guide workshop layout', () => {
-  const GUIDE = '/en/mods/pet/art-and-animations/'
+  const GUIDE = '/en/mods/mastermind/the-hub/'
   const t = useTranslations('en')
 
   test('shows the path and the table of contents beside the text on a wide screen', async ({
@@ -213,7 +149,7 @@ test.describe('Guide workshop layout', () => {
     const path = page.getByRole('navigation', { name: t.guide.pathNavLabel })
     await expect(path).toBeVisible()
     await expect(path.locator('[aria-current="page"]')).toHaveAttribute('href', GUIDE)
-    await expect(path.locator('.guide-path-link')).toHaveCount(PET_GUIDES.length)
+    await expect(path.locator('.guide-path-link')).toHaveCount(MASTERMIND_GUIDES.length)
     const toc = page.getByRole('navigation', { name: t.guide.tocTitle })
     await expect(toc).toBeVisible()
     await expect(toc.locator('a').first()).toHaveAttribute('href', '#what-it-does')
@@ -246,60 +182,6 @@ test.describe('Guide workshop layout', () => {
     )
     expect(overflow).toBe(0)
   })
-})
-
-const BOT_GUIDES = [
-  'the-bot',
-  'toolchain',
-  'xiaozhi-belly',
-  'own-server',
-  'claude-brain',
-  'narsil-voice',
-  'ntfy-alerts',
-  'github-prs',
-  'belly-ui',
-  'uart-protocol',
-  'holographic-head',
-  'secrets-privacy',
-]
-
-test.describe('Narsil desk bot path', () => {
-  for (const locale of locales) {
-    const t = useTranslations(locale)
-
-    test(`/${locale}/bot/ lists the bot guides in order`, async ({ page }) => {
-      await page.goto(`/${locale}/bot/`)
-      await expect(page.getByRole('heading', { level: 1, name: t.bot.title })).toBeVisible()
-      const hrefs = await page
-        .locator('[data-guide-list] a')
-        .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
-      expect(hrefs).toEqual(BOT_GUIDES.map((slug) => `/${locale}/bot/${slug}/`))
-    })
-
-    test(`/${locale}/ links the third learning path to the bot path`, async ({ page }) => {
-      await page.goto(`/${locale}/`)
-      await page.locator('#routes .path-card-link').nth(2).click()
-      await expect(page).toHaveURL(new RegExp(`/${locale}/bot/$`, 'v'))
-    })
-  }
-
-  for (const slug of BOT_GUIDES) {
-    test(`/en/bot/${slug}/ follows the path template without a Claude Code version`, async ({
-      page,
-    }) => {
-      await page.goto(`/en/bot/${slug}/`)
-      await expect(page.locator('[data-guide-body] > h2')).toHaveText([
-        'What it does',
-        'How it works inside',
-        'Build it with Claude',
-        'Reference code',
-        'Common mistakes and how to test it',
-        'Going further',
-      ])
-      await expect(page.locator('.guide-breadcrumb a').nth(1)).toHaveAttribute('href', '/en/bot/')
-      await expect(page.locator('[data-guide-meta]')).not.toContainText('Claude Code')
-    })
-  }
 })
 
 const EXPERIMENTAL_PATHS = [
@@ -382,22 +264,22 @@ test.describe('Path curriculum', () => {
   const t = useTranslations('en')
 
   test('summarizes the path and lists its guides as a numbered curriculum', async ({ page }) => {
-    await page.goto('/en/mods/pet/')
+    await page.goto('/en/mods/mastermind/')
     const summary = page.locator('[data-path-summary]')
-    await expect(summary).toContainText(`${PET_GUIDES.length} guides`)
+    await expect(summary).toContainText(`${MASTERMIND_GUIDES.length} guides`)
     await expect(summary).toContainText(/About \d+ (?:h|min) of reading/v)
-    await expect(page.locator('.curriculum-number')).toHaveCount(PET_GUIDES.length)
+    await expect(page.locator('.curriculum-number')).toHaveCount(MASTERMIND_GUIDES.length)
     await expect(page.locator('.curriculum-meta').first()).toHaveText(/^\d+ min$/v)
-    await expect(page.getByRole('link', { name: t.pet.startCta })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: t.mastermind.startCta })).toHaveAttribute(
       'href',
-      `/en/mods/pet/${PET_GUIDES[0]}/`,
+      `/en/mods/mastermind/${MASTERMIND_GUIDES[0]}/`,
     )
   })
 
   for (const width of [320, 1440]) {
     test(`fits the curriculum in ${width} px without scrolling sideways`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
-      await page.goto('/en/mods/check/')
+      await page.goto('/en/mods/mastermind/')
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       )

@@ -20,10 +20,6 @@ import { guidesFor, routeHref } from '@utils/guides'
 import { REPOSITORIES } from '@utils/repositories'
 import { fillTemplate } from '@utils/template'
 
-import checkDark from '../../assets/screens/check-oscuro.png'
-import checkLight from '../../assets/screens/check-claro.png'
-import overlayDark from '../../assets/screens/overlay-oscuro.png'
-import overlayLight from '../../assets/screens/overlay-claro.png'
 import narsilAndroidBandDark from '../../assets/screens/narsil-android-band-oscuro.png'
 import narsilAndroidBandLight from '../../assets/screens/narsil-android-band-claro.png'
 import narsilAndroidDark from '../../assets/screens/narsil-android-oscuro.png'
@@ -41,15 +37,14 @@ const t = useTranslations(locale)
 
 const [working, waiting, done, failed] = t.home.states.items
 const refs = await guideRefs()
-const pathKeys = ['pet', 'check', 'bot', 'android', 'watch'] as const
-const pathPoses = ['hola', 'trabajando', 'terminado', 'necesita', 'hola'] as const
+const pathKeys = ['mastermind', 'android', 'watch'] as const
+const pathPoses = ['trabajando', 'necesita', 'hola'] as const
 const experimentalPaths = new Set<string>(['android', 'watch'])
 const guideCount = (key: (typeof pathKeys)[number] | 'mods'): string | undefined => {
   const count = guidesFor(refs, locale, key).length
   return count > 0 ? fillTemplate(t.guide.guideCount, { count }) : undefined
 }
-const repoLink = (key: (typeof pathKeys)[number]): { href: string; label: string } | undefined => {
-  if (key === 'bot') return undefined
+const repoLink = (key: (typeof pathKeys)[number]): { href: string; label: string } => {
   const href = REPOSITORIES[key]
   return { href, label: fillTemplate(t.home.repoCta, { repo: href.split('/').at(-1) ?? '' }) }
 }
@@ -75,7 +70,7 @@ const apps = (['android', 'watch'] as const).map((key) => ({
   ...t.home.apps[key],
   href: routeHref(locale, key),
 }))
-const [overlayCopy, checkCopy, androidCopy, watchCopy] = t.home.showcase.items
+const [androidCopy, watchCopy] = t.home.showcase.items
 const { detailAlt: androidBandAlt = '', ...androidMenuCopy } = androidCopy
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin
@@ -148,15 +143,6 @@ const jsonLd = [
     guide={t.home.guide.showcase}
     items={[
       {
-        ...overlayCopy,
-        frame: 'window',
-        light: overlayLight,
-        dark: overlayDark,
-        width: 300,
-        height: 620,
-      },
-      { ...checkCopy, frame: 'pane', light: checkLight, dark: checkDark, width: 340, height: 1100 },
-      {
         ...androidMenuCopy,
         frame: 'phone',
         light: narsilAndroidLight,
@@ -209,6 +195,17 @@ const jsonLd = [
         <Text as="p" size="sm" tone="muted">
           {t.home.apps.note}
         </Text>
+      </CardBody>
+    </Card>
+  </section>
+
+  <section class="home-apps" aria-labelledby="home-anduril-title" data-anduril>
+    <Card variant="outlined">
+      <CardBody class="home-apps-body">
+        <h2 id="home-anduril-title" class="text-2xl font-bold tracking-tight">
+          {t.home.anduril.title}
+        </h2>
+        <Text as="p">{t.home.anduril.text}</Text>
       </CardBody>
     </Card>
   </section>

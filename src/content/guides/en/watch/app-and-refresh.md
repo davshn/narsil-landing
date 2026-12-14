@@ -424,4 +424,4 @@ On the watch:
 - Handle `onNewIntent` too, so the `adb` setup works while the app is open.
 - Validate the topic on the setup screen. The mod's topics are `narsil-` followed by 20 hex characters, as `newTopic` in narsil-pet's `hooks/phone.ts` makes them.
 - Add a test for the setup extras with a fake repository, or move them into a pure function that returns what to save.
-- The mod's side of the topic and the key: [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/). The whole path from the start: [What Narsil Watch is](/en/watch/what-it-is/), [Reading Narsil's state](/en/watch/reading-the-state/), [The tile](/en/watch/tile/) and [The complication](/en/watch/complication/).
+- The mod's side of the topic and the key: [narsil-pet's README](https://github.com/davshn/narsil-pet). The whole path from the start: [What Narsil Watch is](/en/watch/what-it-is/), [Reading Narsil's state](/en/watch/reading-the-state/), [The tile](/en/watch/tile/) and [The complication](/en/watch/complication/).

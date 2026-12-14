@@ -21,7 +21,7 @@ sources:
 
 ## What it does
 
-Narsil for Android is a phone app that puts two things in one place: Claude's web app, `claude.ai`, and the alerts the [Narsil mod](/en/mods/pet/phone-and-watch/) sends to your phone. You open it like any app. Inside, you see the real `claude.ai`, signed in with your account, so you can approve permissions, answer questions, upload files and read whole conversations as always. On top of it, Narsil adds her own touches:
+Narsil for Android is a phone app that puts two things in one place: Claude's web app, `claude.ai`, and the alerts the [Narsil mod](https://github.com/davshn/narsil-pet) sends to your phone. You open it like any app. Inside, you see the real `claude.ai`, signed in with your account, so you can approve permissions, answer questions, upload files and read whole conversations as always. On top of it, Narsil adds her own touches:
 
 - **Narsil's colors.** Claude wears the night-sea palette of Narsil Skin, light from 6:00 to 17:59 and dark the rest of the day, whatever appearance you chose in Claude ([guide 5](/en/android/colors-and-mode/)).
 - **The band.** Just above the box where you write, a strip shows the open conversation: Narsil in its state's pose, the state (`TRABAJANDO` (working), `TE NECESITA` (needs you), `TERMINADA` (done) or `EN REPOSO` (at rest)), the context used, the cache countdown and the last thing Claude said ([guide 3](/en/android/conversation-band/)).
@@ -70,7 +70,7 @@ The app reads two topics on [ntfy.sh](https://ntfy.sh), both created by the Nars
 - **Your topic**, such as `narsil-0000000000example0`, where the mod posts an alert when a conversation finishes, needs you or fails.
 - **`<your topic>-estado`** ("state"), where the mod posts a silent state as a turn ends and with each question: Narsil's level, her picture at her stage, how long a cache lasts and ntfy.sh's count of the day's messages.
 
-The mod sends both only while you write to Claude through Remote Control, that is, from the phone or the web. As soon as you write at the desk again, it stops. It also caps itself at 200 messages a day, under ntfy.sh's free room. [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) explains the mod's side in full.
+The mod sends both only while you write to Claude through Remote Control, that is, from the phone or the web. As soon as you write at the desk again, it stops. It also caps itself at 200 messages a day, under ntfy.sh's free room. [narsil-pet's README](https://github.com/davshn/narsil-pet) explains the mod's side in full.
 
 Without the mod, the app still works as Claude in Narsil's colors, and the band still shows each conversation's state, context, cache and last event, and the block your limits: those come from `claude.ai` itself. What you lose is what only your computer knows: the alerts, Narsil's level, her stage in the pictures (the app's own icon stands in), the ntfy.sh count, and the real cache length (the band assumes 60 minutes).
 
@@ -286,5 +286,5 @@ A notification should arrive within a second or two. Then write your real topic 
 - [Guide 2](/en/android/webview-host/) opens the WebView host: how the scripts are put together and how the page talks to the app.
 - [Guide 6](/en/android/alerts-service/) follows an alert from ntfy.sh to the notification shade.
 - [Guide 7](/en/android/encryption-and-settings/) explains the key, the settings, and what a reader of your topic can still see.
-- The mod's side is in [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/). The same `-estado` state also feeds [Narsil Watch](/en/watch/what-it-is/).
+- The mod's side is in [narsil-pet's README](https://github.com/davshn/narsil-pet). The same `-estado` state also feeds [Narsil Watch](/en/watch/what-it-is/).
 - The source is at [github.com/davshn/narsil-android](https://github.com/davshn/narsil-android).

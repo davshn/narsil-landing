@@ -293,7 +293,7 @@ Step by step:
 
 ### Seal.kt: opening the seal with the same key
 
-`/narsil movil clave` makes the mod seal everything it sends. [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/) explains the scheme from the mod's side; here is the watch's half. `Seal.kt` implements only `unseal`, since the watch never seals anything.
+`/narsil movil clave` makes the mod seal everything it sends. [narsil-pet's README](https://github.com/davshn/narsil-pet) explains the scheme from the mod's side; here is the watch's half. `Seal.kt` implements only `unseal`, since the watch never seals anything.
 
 The comment at its top states the format, from `data/Seal.kt` in narsil-watch (GPL v3):
 
@@ -534,7 +534,7 @@ Use your own topic only in your own terminal, never in a shared one or a screens
 ## Going further
 
 - Read `data/` in [narsil-watch](https://github.com/davshn/narsil-watch) on GitHub.
-- The mod's side of the topic, the daily count and the seal: [Alerts on your phone and watch](/en/mods/pet/phone-and-watch/).
+- The mod's side of the topic, the daily count and the seal: [narsil-pet's README](https://github.com/davshn/narsil-pet).
 - Make the parser reject plain messages when a key is set, so a forged state is ignored. Think about what then happens right after `/narsil movil clave off`.
 - Back in [What Narsil Watch is](/en/watch/what-it-is/) for the whole picture.
 - Next: [The tile](/en/watch/tile/), the two rings and Narsil in the middle.

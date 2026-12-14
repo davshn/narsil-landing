@@ -30,6 +30,8 @@ test.describe('Landing page smoke tests', () => {
       const apps = page.locator('[data-apps]')
       await expect(apps).toContainText(t.home.apps.badge)
       await expect(apps.getByRole('heading', { name: t.home.apps.title })).toBeVisible()
+      await expect(page.locator('[data-anduril]')).toContainText('anduril.davshn.tech')
+      await expect(page.locator('[data-anduril] a')).toHaveCount(0)
       await expect(page.locator('main [data-donate]')).toHaveCount(0)
     })
 
@@ -43,8 +45,7 @@ test.describe('Landing page smoke tests', () => {
         'https://ko-fi.com/davshn',
       )
       await expect(page.locator('[data-repositories] a')).toHaveText([
-        t.support.repos.pet,
-        t.support.repos.check,
+        t.support.repos.mastermind,
         t.support.repos.android,
         t.support.repos.watch,
       ])
