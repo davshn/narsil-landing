@@ -114,7 +114,7 @@ export interface TranslationShape {
     showcase: {
       title: string
       subtitle: string
-      items: [ShowcaseCopy, ShowcaseCopy]
+      items: [ShowcaseCopy, ShowcaseCopy, ShowcaseCopy]
       note: string
     }
     aboutTitle: string

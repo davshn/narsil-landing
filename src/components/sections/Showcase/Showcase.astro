@@ -32,7 +32,8 @@ interface Props {
 }
 
 const { title, subtitle, items, note, guide } = Astro.props
-const sizes = '(min-width: 1024px) 22rem, 90vw'
+const sizesFor = (frame: Frame): string =>
+  frame === 'window' ? '(min-width: 1024px) 30rem, 90vw' : '(min-width: 1024px) 22rem, 90vw'
 ---
 
 <section class="showcase">
@@ -76,11 +77,21 @@ const sizes = '(min-width: 1024px) 22rem, 90vw'
             class={`showcase-shots${item.detail === undefined ? '' : ' showcase-shots-detailed'}`}
           >
             {[
-              { shot: item, className: `showcase-frame showcase-frame-${item.frame}` },
+              {
+                shot: item,
+                className: `showcase-frame showcase-frame-${item.frame}`,
+                sizes: sizesFor(item.frame),
+              },
               ...(item.detail === undefined
                 ? []
-                : [{ shot: item.detail, className: 'showcase-detail' }]),
-            ].map(({ shot, className }) => (
+                : [
+                    {
+                      shot: item.detail,
+                      className: 'showcase-detail',
+                      sizes: sizesFor(item.frame),
+                    },
+                  ]),
+            ].map(({ shot, className, sizes }) => (
               <div class={className}>
                 <ResponsiveImage
                   src={shot.light}
