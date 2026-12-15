@@ -2,7 +2,7 @@
 
 ![Narsil Workshop: build Narsil Mastermind with Claude](public/og/home.png)
 
-A free, static, multilingual site that teaches, step by step, how to build Claude Code mods and [Narsil Mastermind](https://github.com/davshn/narsil-mastermind) with Claude: a voice assistant for Claude Code with a mod in every session, a local hub, and a window with a live map of Claude’s work, projects, an orchestrator, and permissions you approve by voice. Two experimental paths cover [Narsil for Android](https://github.com/davshn/narsil-android) and [Narsil Watch](https://github.com/davshn/narsil-watch). The Narsil desk bot moved to Anduril, a separate mod whose guides will live at anduril.davshn.tech.
+A free, static, multilingual site that teaches, step by step, how to build Claude Code mods and [Narsil Mastermind](https://github.com/davshn/narsil-mastermind) with Claude: a voice assistant for Claude Code with a mod in every session, a local hub, and a window with a live map of Claude’s work, projects, an orchestrator, and permissions you approve by voice. Two experimental paths cover [Narsil for Android](https://github.com/davshn/narsil-android) and [Narsil Watch](https://github.com/davshn/narsil-watch). The Narsil desk bot moved to Anduril, a separate mod whose guides live at [anduril.davshn.tech](https://anduril.davshn.tech); the home page links to them.
 
 Built on [landingTemplate](https://github.com/davshn/landingTemplate): **Astro 7**, **TypeScript**, **Tailwind CSS v4**, managed with **pnpm**. There is no backend and no analytics, and the site never asks for tokens or keys.
 

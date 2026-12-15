@@ -129,7 +129,8 @@ export const fr: TranslationShape = {
     },
     anduril: {
       title: 'Vous cherchez le bot de bureau Narsil ?',
-      text: 'Le bot de bureau fait désormais partie d’Anduril, un mod distinct du même auteur. Ses guides vivront sur anduril.davshn.tech.',
+      text: 'Le bot de bureau fait désormais partie d’Anduril, un mod distinct du même auteur. Ses guides sont sur anduril.davshn.tech.',
+      cta: 'Lire les guides du bot',
     },
   },
   mods: {

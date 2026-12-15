@@ -9,7 +9,7 @@ The site is available in English, Spanish, Italian, French, and Brazilian Portug
 - Narsil Mastermind: the mod, the hub, the session reports, the window, the mind map, the chat and queued prompts, permissions and questions, the ear, dictation, reading aloud, approving by voice, projects, the orchestrator, Plan and Warnings, OSV.dev vulnerabilities, Narsil's levels and moods, and keys and privacy
 - Experimental: Narsil for Android, an app that hosts claude.ai with Narsil's band and alerts, and Narsil Watch, a Wear OS app with your limits and conversations. Both read the state the Narsil mod publishes on a private ntfy.sh topic.
 
-The Narsil desk bot is now part of Anduril, a separate mod by the same author; its guides will live at anduril.davshn.tech.
+The Narsil desk bot is now part of Anduril, a separate mod by the same author; its guides live at https://anduril.davshn.tech/en/bot/.
 
 ## Pages
 

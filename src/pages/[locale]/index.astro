@@ -16,6 +16,7 @@ import { useTranslations } from '@i18n/utils'
 import SiteLayout from '@layouts/SiteLayout.astro'
 import { buildWebPage, buildWebSite } from '@seo/json-ld'
 import { guideRefs } from '@content/guide-pages'
+import { andurilBotGuidesUrl } from '@utils/anduril'
 import { guidesFor, routeHref } from '@utils/guides'
 import { REPOSITORIES } from '@utils/repositories'
 import { fillTemplate } from '@utils/template'
@@ -216,6 +217,9 @@ const jsonLd = [
           {t.home.anduril.title}
         </h2>
         <Text as="p">{t.home.anduril.text}</Text>
+        <Button href={andurilBotGuidesUrl(locale)} variant="outline" target="_blank" rel="noopener">
+          {t.home.anduril.cta}
+        </Button>
       </CardBody>
     </Card>
   </section>

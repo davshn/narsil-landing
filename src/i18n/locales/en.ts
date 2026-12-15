@@ -128,7 +128,8 @@ export const en: TranslationShape = {
     },
     anduril: {
       title: 'Looking for the Narsil desk bot?',
-      text: 'The desk bot is now part of Anduril, a separate mod by the same author. Its guides will live at anduril.davshn.tech.',
+      text: 'The desk bot is now part of Anduril, a separate mod by the same author. Its guides live at anduril.davshn.tech.',
+      cta: 'Read the desk bot guides',
     },
   },
   mods: {

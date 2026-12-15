@@ -131,7 +131,8 @@ export const pt: TranslationShape = {
     },
     anduril: {
       title: 'Procurando o bot de mesa do Narsil?',
-      text: 'O bot de mesa agora faz parte do Anduril, um mod à parte do mesmo autor. Os guias dele ficarão em anduril.davshn.tech.',
+      text: 'O bot de mesa agora faz parte do Anduril, um mod à parte do mesmo autor. Os guias dele estão em anduril.davshn.tech.',
+      cta: 'Ler os guias do bot',
     },
   },
   mods: {
