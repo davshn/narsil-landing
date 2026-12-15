@@ -131,7 +131,8 @@ export const it: TranslationShape = {
     },
     anduril: {
       title: 'Cerchi il bot da scrivania di Narsil?',
-      text: 'Il bot da scrivania ora fa parte di Anduril, un’altra mod dello stesso autore. Le sue guide saranno su anduril.davshn.tech.',
+      text: 'Il bot da scrivania ora fa parte di Anduril, un’altra mod dello stesso autore. Le sue guide sono su anduril.davshn.tech.',
+      cta: 'Leggi le guide del bot',
     },
   },
   mods: {

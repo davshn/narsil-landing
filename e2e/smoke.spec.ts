@@ -31,7 +31,15 @@ test.describe('Landing page smoke tests', () => {
       await expect(apps).toContainText(t.home.apps.badge)
       await expect(apps.getByRole('heading', { name: t.home.apps.title })).toBeVisible()
       await expect(page.locator('[data-anduril]')).toContainText('anduril.davshn.tech')
-      await expect(page.locator('[data-anduril] a')).toHaveCount(0)
+      const andurilLink = page.locator('[data-anduril] a')
+      await expect(andurilLink).toHaveCount(1)
+      await expect(andurilLink).toHaveText(t.home.anduril.cta)
+      await expect(andurilLink).toHaveAttribute(
+        'href',
+        `https://anduril.davshn.tech/${locale}/bot/`,
+      )
+      await expect(andurilLink).toHaveAttribute('target', '_blank')
+      await expect(andurilLink).toHaveAttribute('rel', 'noopener')
       await expect(page.locator('main [data-donate]')).toHaveCount(0)
     })
 

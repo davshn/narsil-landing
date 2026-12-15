@@ -128,7 +128,8 @@ export const es: TranslationShape = {
     },
     anduril: {
       title: '¿Buscas el bot de escritorio de Narsil?',
-      text: 'El bot de escritorio ahora forma parte de Anduril, un mod aparte del mismo autor. Sus guías estarán en anduril.davshn.tech.',
+      text: 'El bot de escritorio ahora forma parte de Anduril, un mod aparte del mismo autor. Sus guías están en anduril.davshn.tech.',
+      cta: 'Leer las guías del bot',
     },
   },
   mods: {

@@ -140,6 +140,7 @@ export interface TranslationShape {
     anduril: {
       title: string
       text: string
+      cta: string
     }
   }
   mods: PathCopy

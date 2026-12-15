@@ -74,6 +74,7 @@ describe('useTranslations', () => {
       expect(routes[0].title).toBe('Narsil Mastermind')
       expect(anduril.text).toContain('anduril.davshn.tech')
       expect(anduril.text).not.toContain('https://')
+      expect(anduril.cta.trim()).not.toBe('')
     },
   )
 
