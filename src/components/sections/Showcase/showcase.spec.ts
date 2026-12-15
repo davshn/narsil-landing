@@ -71,6 +71,16 @@ describe('Showcase', () => {
     ).toBe(true)
   })
 
+  it('asks for wider images for a desktop window than for a phone or a watch', async () => {
+    const host = await render(Showcase, { props: { title: 'How it looks', items } })
+    const sizesOf = (frame: string): string | null | undefined =>
+      host.querySelector(`.showcase-frame-${frame} img`)?.getAttribute('sizes')
+
+    expect(sizesOf('window')).toBe('(min-width: 1024px) 30rem, 90vw')
+    expect(sizesOf('phone')).toBe('(min-width: 1024px) 22rem, 90vw')
+    expect(sizesOf('watch')).toBe('(min-width: 1024px) 22rem, 90vw')
+  })
+
   it('lays a detail over the framed capture, each with its own alt text and size', async () => {
     const detail = {
       light: '/band.png',

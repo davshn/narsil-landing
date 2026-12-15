@@ -52,10 +52,15 @@ export const en: TranslationShape = {
       ],
     },
     showcase: {
-      title: 'Narsil away from the desk',
+      title: 'Narsil on your desk, your phone and your wrist',
       subtitle:
-        'Two experimental apps bring Narsil to your phone and your wrist, with the state the Narsil mod publishes on your private ntfy.sh topic.',
+        'The Narsil Mastermind window follows Claude on your computer. Two experimental apps bring Narsil to your phone and your wrist, with the state the Narsil mod publishes on your private ntfy.sh topic.',
       items: [
+        {
+          title: 'Narsil Mastermind',
+          text: 'The window on your computer: the live map of Claude’s work with Narsil at its core, Brief and Ideas on the left, Conversaciones, Plan and Warnings on the right, and the chat below it, with the microphone to dictate and the speaker for her voice.',
+          alt: 'The Narsil Mastermind window with no sessions open: the map’s ten stations around Narsil at the top of the centre, the Brief and Ideas panels on the left, Conversaciones, Plan and Warnings on the right, and the chat with its message box below.',
+        },
         {
           title: 'Narsil for Android',
           text: 'An experimental app that brings claude.ai and Narsil together on Android: in the side menu, her level, your usage limits, and the ntfy messages of the day; above the message box, the state of the open conversation; and her alerts as notifications, even with the app closed.',
@@ -69,7 +74,7 @@ export const en: TranslationShape = {
           alt: 'The Narsil Watch app on a round Wear OS screen: Narsil at level 28 with 130 of 2800 XP, and Claude’s limits, the 5-hour one at 1 % with its reset time and the weekly one at 5 %.',
         },
       ],
-      note: 'The phone and watch captures are real, with personal details blurred. Narsil art comes from davshn/narsil-pet (GPL v3).',
+      note: 'The window capture is real, taken with no sessions open. The phone and watch captures are real, with personal details blurred. Narsil art comes from davshn/narsil-pet (GPL v3); her loops are made in davshn/narsil-mastermind.',
     },
     aboutTitle: 'What is Narsil Mastermind?',
     about: [

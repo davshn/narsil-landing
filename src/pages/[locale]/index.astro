@@ -20,6 +20,8 @@ import { guidesFor, routeHref } from '@utils/guides'
 import { REPOSITORIES } from '@utils/repositories'
 import { fillTemplate } from '@utils/template'
 
+import narsilMastermindDark from '../../assets/screens/narsil-mastermind-oscuro.png'
+import narsilMastermindLight from '../../assets/screens/narsil-mastermind-claro.png'
 import narsilAndroidBandDark from '../../assets/screens/narsil-android-band-oscuro.png'
 import narsilAndroidBandLight from '../../assets/screens/narsil-android-band-claro.png'
 import narsilAndroidDark from '../../assets/screens/narsil-android-oscuro.png'
@@ -70,7 +72,7 @@ const apps = (['android', 'watch'] as const).map((key) => ({
   ...t.home.apps[key],
   href: routeHref(locale, key),
 }))
-const [androidCopy, watchCopy] = t.home.showcase.items
+const [mastermindCopy, androidCopy, watchCopy] = t.home.showcase.items
 const { detailAlt: androidBandAlt = '', ...androidMenuCopy } = androidCopy
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin
@@ -142,6 +144,14 @@ const jsonLd = [
     note={t.home.showcase.note}
     guide={t.home.guide.showcase}
     items={[
+      {
+        ...mastermindCopy,
+        frame: 'window',
+        light: narsilMastermindLight,
+        dark: narsilMastermindDark,
+        width: 1200,
+        height: 699,
+      },
       {
         ...androidMenuCopy,
         frame: 'phone',

@@ -47,23 +47,24 @@ test.describe('Home layout', () => {
 
   test('switches the showcase between its interfaces with tabs', async ({ page }) => {
     await page.goto('/en/')
-    const [phone, watch] = t.home.showcase.items
+    const [desktop, phone] = t.home.showcase.items
     const tablist = page.getByRole('tablist', { name: t.home.showcase.title })
     await expect(tablist).toBeVisible()
     await expect(page.getByRole('tabpanel')).toHaveCount(1)
-    await expect(page.getByRole('tabpanel')).toContainText(phone.text)
+    await expect(page.getByRole('tabpanel')).toContainText(desktop.text)
+    await expect(page.locator('[data-showcase-panel]:visible .showcase-frame-window')).toBeVisible()
 
-    await page.getByRole('tab', { name: watch.title }).click()
-    await expect(page.getByRole('tab', { name: watch.title })).toHaveAttribute(
+    await page.getByRole('tab', { name: phone.title }).click()
+    await expect(page.getByRole('tab', { name: phone.title })).toHaveAttribute(
       'aria-selected',
       'true',
     )
-    await expect(page.getByRole('tabpanel')).toContainText(watch.text)
-    await expect(page.locator('[data-showcase-panel]:visible .showcase-frame-watch')).toBeVisible()
-
-    await page.getByRole('tab', { name: watch.title }).press('ArrowLeft')
-    await expect(page.getByRole('tab', { name: phone.title })).toBeFocused()
     await expect(page.getByRole('tabpanel')).toContainText(phone.text)
+    await expect(page.locator('[data-showcase-panel]:visible .showcase-frame-phone')).toBeVisible()
+
+    await page.getByRole('tab', { name: phone.title }).press('ArrowLeft')
+    await expect(page.getByRole('tab', { name: desktop.title })).toBeFocused()
+    await expect(page.getByRole('tabpanel')).toContainText(desktop.text)
   })
 
   test('scrolls the state poses sideways on a phone without widening the page', async ({
